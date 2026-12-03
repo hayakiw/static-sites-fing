@@ -1,0 +1,42 @@
+/* SVGアイコンのスタイル */
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    vertical-align: middle;
+}
+
+.icon-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+.icon-md {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.icon-lg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.icon-xl {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+/* アイコンの色を継承 */
+.icon-primary {
+    color: #FFB74D;
+}
+
+.icon-secondary {
+    color: #4FC3F7;
+}
+
+.icon-white {
+    color: white;
+}
+

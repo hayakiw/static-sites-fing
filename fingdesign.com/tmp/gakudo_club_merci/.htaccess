@@ -1,0 +1,12 @@
+Options +Includes
+AddType text/html .shtml
+AddOutputFilter INCLUDES .shtml
+DirectoryIndex index.shtml index.html
+
+
+RewriteEngine On
+# shtml にリライト
+RewriteRule ^contact/?$ contact.shtml [L]
+RewriteRule ^daily-schedule/?$ daily-schedule.shtml [L]
+RewriteRule ^entry/?$ entry.shtml [L]
+RewriteRule ^events/?$ events.shtml [L]

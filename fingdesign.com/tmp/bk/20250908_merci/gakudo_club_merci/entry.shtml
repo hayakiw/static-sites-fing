@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>入会案内 - 学童クラブメルシー</title>
+
+    <!--#include virtual="meta.shtml" -->
+    <style>
+        :root {
+            --primary: #FFB74D;
+            --secondary: #4FC3F7;
+            --accent: #2196F3;
+        }
+        
+        .entry-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+        }
+        
+        .entry-table th,
+        .entry-table td {
+            border: 1px solid #e5e7eb;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .entry-table th {
+            background-color: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .entry-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid #f59e0b;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .price-highlight {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border: 2px solid #3b82f6;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- SVG Icons -->
+    <svg style="display: none;">
+        <defs>
+            <symbol id="icon-home" viewBox="0 0 24 24">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </symbol>
+            <symbol id="icon-calendar" viewBox="0 0 24 24">
+                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+            </symbol>
+            <symbol id="icon-phone" viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </symbol>
+            <symbol id="icon-menu" viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </symbol>
+            <symbol id="icon-user" viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </symbol>
+            <symbol id="icon-document" viewBox="0 0 24 24">
+                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+            </symbol>
+            <symbol id="icon-money" viewBox="0 0 24 24">
+                <path d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.79,5.4 11.5,5.4C13.06,5.4 14.44,6.09 15.5,7.21L16.77,5.93C15.6,4.53 13.91,3.5 12,3.5C8.42,3.5 5.5,6.42 5.5,10C5.5,13.58 8.42,16.5 12,16.5C13.78,16.5 15.42,15.8 16.6,14.6L15.2,13.2C14.5,13.9 13.3,14.5 12,14.5C10.7,14.5 9.5,13.9 8.8,13.2H7Z"/>
+            </symbol>
+            <symbol id="icon-school" viewBox="0 0 24 24">
+                <path d="M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18M12,3L1,9L12,15L21,10.09V17H23V9L12,3Z"/>
+            </symbol>
+            <symbol id="icon-time" viewBox="0 0 24 24">
+                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z"/>
+            </symbol>
+            <symbol id="icon-check" viewBox="0 0 24 24">
+                <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/>
+            </symbol>
+            <symbol id="icon-mail" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <!--#include virtual="header.shtml" -->
+
+    <!-- Breadcrumb -->
+    <div class="pt-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex items-center space-x-2 text-sm text-gray-600">
+                <a href="index.shtml" class="hover:text-primary transition-colors flex items-center">
+                    <svg class="icon icon-sm mr-1"><use href="#icon-home"></use></svg>
+                    トップページ
+                </a>
+                <span class="text-gray-400">></span>
+                <span class="text-primary font-medium">入会案内</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">入会案内</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                学童クラブメルシーへの入会についてご案内いたします。お子様の健やかな成長をサポートする環境をご提供いたします。
+            </p>
+        </div>
+
+        <!-- 2025年度 入会募集要項 -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center">2025年度 入会募集要項</h2>
+                
+                <!-- 募集要項 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                        <svg class="icon icon-lg mr-3 text-primary"><use href="#icon-user"></use></svg>
+                        募集要項
+                    </h3>
+                    
+                    <div class="highlight-box">
+                        <h4 class="text-xl font-semibold text-gray-800 mb-3">募集人員（対象となる学年）</h4>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span><strong>小学1年生〜小学6年生</strong>（定員：30名）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>対象小学校：日吉津村立日吉津小学校</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>その他の小学校からのご利用も可能です</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 申込手続き -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">申込手続き</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 願書配布 -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                            <svg class="icon icon-lg mr-3 text-primary"><use href="#icon-document"></use></svg>
+                            願書配布について
+                        </h3>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <ul class="space-y-2 text-gray-700">
+                                <li><strong>配布期間：</strong>3月1日（土）〜3月31日（月）</li>
+                                <li><strong>受付時間：</strong>平日 13:00〜19:00、土曜日 8:00〜18:00</li>
+                                <li><strong>配布場所：</strong>学童クラブメルシー</li>
+                                <li><strong>費用：</strong>無料</li>
+                                <li><strong>予約：</strong>不要</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 願書受付・面接 -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-gray-800 flex items-center">
+                            <svg class="icon icon-lg mr-3 text-primary"><use href="#icon-calendar"></use></svg>
+                            願書受付・面接
+                        </h3>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <ul class="space-y-2 text-gray-700">
+                                <li><strong>受付日時：</strong>4月1日（火）9:00〜10:00</li>
+                                <li><strong>面接時間：</strong>9:00〜12:00（受付順）</li>
+                                <li><strong>選抜料：</strong>3,000円</li>
+                                <li><strong>同伴：</strong>お子様同伴でご来所ください</li>
+                                <li><strong>場所：</strong>学童クラブメルシー</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 入会手続き -->
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                        <svg class="icon icon-lg mr-3 text-primary"><use href="#icon-check"></use></svg>
+                        入会手続き
+                    </h3>
+                    <div class="highlight-box">
+                        <p class="text-gray-700 mb-4">
+                            入会許可は当日面接後にお知らせします。<br>
+                            入会を許可された方は、面接後、受付へ入会金をお納めください。
+                        </p>
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">入会金</h4>
+                            <p class="text-2xl font-bold text-blue-600">15,000円</p>
+                            <p class="text-sm text-gray-600 mt-2">※納入した入会金は原則としてお返しいたしません</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 利用料金 -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <svg class="icon icon-lg mr-3 text-primary"><use href="#icon-money"></use></svg>
+                    利用料金
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 基本料金 -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">基本料金</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700">月額利用料</span>
+                                    <span class="text-xl font-bold text-primary">8,000円</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">平日 13:00〜19:00</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700">土曜日利用料</span>
+                                    <span class="text-xl font-bold text-primary">2,000円</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">土曜日 8:00〜18:00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 延長料金 -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">延長料金</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700">平日延長</span>
+                                    <span class="text-xl font-bold text-primary">500円/時間</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">19:00以降</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700">土曜日延長</span>
+                                    <span class="text-xl font-bold text-primary">300円/時間</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">18:00以降</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- その他費用 -->
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">その他費用</h3>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <ul class="space-y-2 text-gray-700">
+                            <li><strong>傷害保険料：</strong>年間 1,000円</li>
+                            <li><strong>教材費：</strong>年間 3,000円</li>
+                            <li><strong>おやつ代：</strong>月額 1,500円</li>
+                            <li><strong>行事参加費：</strong>実費（遠足等）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 利用内容 -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <svg class="icon icon-lg mr-3 text-primary"><use href="#icon-school"></use></svg>
+                    利用内容
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 基本利用 -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">基本利用</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>宿題・学習サポート</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>自由遊び・創作活動</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>集団活動・プログラム</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>おやつ提供</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>安全・健康管理</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 特別プログラム -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">特別プログラム</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>季節の行事・イベント</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>遠足・外出活動</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>工作・創作教室</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>スポーツ・運動遊び</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon icon-sm text-primary mr-2 mt-1"><use href="#icon-check"></use></svg>
+                                <span>読書・学習タイム</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 服装・持ち物 -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">服装・持ち物</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 服装 -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">服装</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• 私服（動きやすい服装）</li>
+                                <li>• 上履き（指定なし）</li>
+                                <li>• 外遊び用の靴</li>
+                                <li>• 季節に応じた服装</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 持ち物 -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">持ち物</h3>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• 学校の宿題・教材</li>
+                                <li>• 筆記用具</li>
+                                <li>• 水筒</li>
+                                <li>• ハンカチ・ティッシュ</li>
+                                <li>• 必要に応じて着替え</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 重要事項 -->
+        <section class="mb-12">
+            <div class="bg-red-50 border-2 border-red-200 rounded-lg p-8">
+                <h2 class="text-2xl font-bold text-red-800 mb-6">重要事項</h2>
+                <div class="space-y-4 text-red-700">
+                    <div class="flex items-start">
+                        <svg class="icon icon-sm text-red-600 mr-2 mt-1"><use href="#icon-check"></use></svg>
+                        <span>入会金・月額料金は前納制です</span>
+                    </div>
+                    <div class="flex items-start">
+                        <svg class="icon icon-sm text-red-600 mr-2 mt-1"><use href="#icon-check"></use></svg>
+                        <span>退会の場合は1ヶ月前の申し出が必要です</span>
+                    </div>
+                    <div class="flex items-start">
+                        <svg class="icon icon-sm text-red-600 mr-2 mt-1"><use href="#icon-check"></use></svg>
+                        <span>長期欠席の場合は事前にご連絡ください</span>
+                    </div>
+                    <div class="flex items-start">
+                        <svg class="icon icon-sm text-red-600 mr-2 mt-1"><use href="#icon-check"></use></svg>
+                        <span>お子様の体調不良時は利用をお控えください</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="bg-primary rounded-lg p-8 text-white text-center">
+            <h2 class="text-2xl font-bold mb-4">入会についてのお問い合わせ</h2>
+            <p class="text-lg mb-6">入会に関するご質問やご相談がございましたら、お気軽にお問い合わせください。</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:070-2350-7332" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2"><use href="#icon-phone"></use></svg>
+                    お電話
+                </a>
+                <a href="mailto:goudouin62@outlook.jp" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2"><use href="#icon-mail"></use></svg>
+                    メール
+                </a>
+                <a href="https://line.me/ti/p/@merci-gakudo" class="bg-green-500 text-white font-semibold px-6 py-3 rounded-lg hover:bg-green-600 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    LINE
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <!--#include virtual="footer.shtml" -->
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // モバイルプルダウンメニューのトグル
+        const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+        mobileDropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = this.closest('.mobile-dropdown');
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

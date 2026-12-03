@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>とある1日の流れ - 学童クラブメルシー</title>
+
+    <!--#include virtual="meta.shtml" -->
+    <!--#include virtual="svg-icons.shtml" -->
+    <style>
+        :root {
+            --primary: #FFB74D;
+            --secondary: #4FC3F7;
+            --accent: #2196F3;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0.75rem;
+            top: 0;
+            bottom: -2rem;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 0.5rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+        
+        .timeline-time {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- SVG Icons -->
+    <svg style="display: none;">
+        <defs>
+            <symbol id="icon-home" viewBox="0 0 24 24">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </symbol>
+            <symbol id="icon-calendar" viewBox="0 0 24 24">
+                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+            </symbol>
+            <symbol id="icon-phone" viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </symbol>
+            <symbol id="icon-menu" viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </symbol>
+            <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+            </symbol>
+            <symbol id="icon-clock" viewBox="0 0 24 24">
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/>
+            </symbol>
+            <symbol id="icon-book" viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </symbol>
+            <symbol id="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </symbol>
+            <symbol id="icon-food" viewBox="0 0 24 24">
+                <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
+            </symbol>
+            <symbol id="icon-group" viewBox="0 0 24 24">
+                <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H16c-.8 0-1.54.37-2.01.99L12 11l-1.99-2.01A2.5 2.5 0 0 0 8 8H5.46c-.8 0-1.54.37-2.01.99L1 14.37V22h2v-6h2.5l2.5 7.5h2L8 16h2l2 7.5h2l-2.5-7.5H14v6h2z"/>
+            </symbol>
+            <symbol id="icon-sun" viewBox="0 0 24 24">
+                <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+            </symbol>
+            <symbol id="icon-moon" viewBox="0 0 24 24">
+                <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+            </symbol>
+            <symbol id="icon-mail" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <!--#include virtual="header.shtml" -->
+
+    <!-- Breadcrumb -->
+    <div class="pt-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex items-center space-x-2 text-sm text-gray-600">
+                <a href="index.shtml" class="hover:text-primary transition-colors flex items-center">
+                    <svg class="icon icon-sm mr-1"><use href="#icon-home"></use></svg>
+                    トップページ
+                </a>
+                <span class="text-gray-400">></span>
+                <span class="text-primary font-medium">とある1日の流れ</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">とある1日の流れ</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                学童クラブメルシーでの1日の過ごし方をご紹介します。子どもたちが安心して楽しく過ごせるよう、時間を有効活用した活動を行っています。
+            </p>
+        </div>
+
+        <!-- Daily Schedule Timeline -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">1日のスケジュール</h2>
+            
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <img src="images/daily_activities.jpg" alt="1日の活動の様子" class="rounded-lg shadow-md w-full h-80 object-cover">
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">メルシーでの1日</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            学童クラブメルシーでは、子どもたちが安心して楽しく過ごせるよう、時間を有効活用した活動を行っています。宿題の時間から自由遊び、集団活動まで、バランスの取れたプログラムをご用意しています。
+                        </p>
+                        <div class="bg-primary/10 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">特徴</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• 少人数制で一人ひとりに目が届く</li>
+                                <li>• 学習習慣の定着をサポート</li>
+                                <li>• 季節の行事やイベントを開催</li>
+                                <li>• 安全で安心な環境を提供</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- 13:00 順次登室 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">13:00</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">順次登室</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        「こんにちは！」と元気に登室。学校から直接来る子、家から来る子、それぞれのペースで順次登室します。スタッフが一人ひとりの体調や様子を確認し、安全に迎え入れます。
+                    </p>
+                </div>
+
+                <!-- 13:15 手洗い・うがい・着替え -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">13:15</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">手洗い・うがい・着替え</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        登室後はまず手洗い・うがいをして、清潔な状態に。必要に応じて着替えも行い、リラックスできる服装で過ごします。健康管理の第一歩です。
+                    </p>
+                </div>
+
+                <!-- 13:30 おやつタイム -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">13:30</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">おやつタイム</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        みんなでおやつを食べる楽しい時間。栄養バランスを考えた手作りおやつや、季節の果物などを提供。マナーを学びながら、友達との会話も弾みます。
+                    </p>
+                </div>
+
+                <!-- 14:00 宿題・学習サポート -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">14:00</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">宿題・学習サポート</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        集中して宿題に取り組む時間。スタッフが一人ひとりのペースに合わせてサポートし、分からないところは丁寧に教えます。学習習慣の定着を図ります。
+                    </p>
+                </div>
+
+                <!-- 15:00 自由遊び・活動 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">15:00</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">自由遊び・活動</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        宿題が終わったら、思い思いの遊びや活動を楽しみます。工作、読書、外遊び、室内ゲームなど、子どもたちの興味に合わせた多様な活動を提供します。
+                    </p>
+                </div>
+
+                <!-- 16:00 集団活動・プログラム -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">16:00</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">集団活動・プログラム</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        みんなで一緒に取り組む活動時間。季節の工作、ゲーム、スポーツ、音楽活動など、協調性や創造性を育むプログラムを実施します。
+                    </p>
+                </div>
+
+                <!-- 17:00 お迎え準備・振り返り -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">17:00</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">お迎え準備・振り返り</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        お迎えの準備をしながら、その日の活動を振り返ります。今日の出来事や学んだことを整理し、明日への意欲につなげます。
+                    </p>
+                </div>
+
+                <!-- 17:30 順次降室 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">17:30</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">順次降室</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        保護者のお迎えで順次降室。「お疲れさまでした！」と元気よく見送ります。その日の様子を保護者の方にお伝えすることもあります。
+                    </p>
+                </div>
+
+                <!-- 18:00 延長保育 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-time">18:00</div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">延長保育</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        延長保育をご利用の場合は、静かな活動や読書の時間として過ごします。個別のサポートも行い、安心して過ごせる環境を提供します。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Activities -->
+       
+
+        <!-- Contact Section -->
+        <!-- section class="bg-primary rounded-lg p-8 text-white text-center">
+            <h2 class="text-2xl font-bold mb-4">1日の流れについてのお問い合わせ</h2>
+            <p class="text-lg mb-6">スケジュールや活動内容についてご質問がございましたら、お気軽にお問い合わせください。</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:070-2350-7332" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2"><use href="#icon-phone"></use></svg>
+                    お電話
+                </a>
+                <a href="mailto:goudouin62@outlook.jp" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2"><use href="#icon-mail"></use></svg>
+                    メール
+                </a>
+                <a href="https://line.me/ti/p/@merci-gakudo" class="bg-green-500 text-white font-semibold px-6 py-3 rounded-lg hover:bg-green-600 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    LINE
+                </a>
+            </div>
+        </section -->
+    </main>
+
+    <!-- Footer -->
+    <!--#include virtual="footer.shtml" -->
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // モバイルプルダウンメニューのトグル
+        const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+        mobileDropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = this.closest('.mobile-dropdown');
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

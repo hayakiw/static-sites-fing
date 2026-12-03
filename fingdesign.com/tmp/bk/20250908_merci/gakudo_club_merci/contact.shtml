@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ - 学童クラブメルシー</title>
+
+    <!--#include virtual="meta.shtml" -->
+
+    <style>
+        :root {
+            --primary: #FFB74D;
+            --secondary: #4FC3F7;
+            --accent: #2196F3;
+        }
+        
+        
+        .contact-info-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #f8fafc;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid transparent;
+        }
+        
+        .contact-method:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(255, 183, 77, 0.2);
+        }
+        
+        .contact-method:active {
+            transform: translateY(0);
+        }
+        
+        .contact-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary), #ff9800);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+        
+        .contact-details h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+        
+        .contact-details p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- SVG Icons -->
+    <svg style="display: none;">
+        <defs>
+            <symbol id="icon-home" viewBox="0 0 24 24">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </symbol>
+            <symbol id="icon-phone" viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </symbol>
+            <symbol id="icon-mail" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </symbol>
+            <symbol id="icon-location" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </symbol>
+            <symbol id="icon-menu" viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </symbol>
+            <symbol id="icon-clock" viewBox="0 0 24 24">
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <!--#include virtual="header.shtml" -->
+
+    <!-- Breadcrumb -->
+    <div class="pt-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex items-center space-x-2 text-sm text-gray-600">
+                <a href="index.shtml" class="hover:text-primary transition-colors flex items-center">
+                    <svg class="icon icon-sm mr-1"><use href="#icon-home"></use></svg>
+                    トップページ
+                </a>
+                <span class="text-gray-400">></span>
+                <span class="text-primary font-medium">お問い合わせ</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">お問い合わせ</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                学童クラブメルシーについてご質問やご相談がございましたら、お気軽にお問い合わせください。
+                お子様の健やかな成長をサポートするため、スタッフ一同お待ちしております。
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <!-- Contact Information -->
+            <div class="space-y-8">
+                <!-- Contact Methods -->
+                <div class="contact-info-card">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">お問い合わせ方法</h2>
+                    <p class="text-gray-600 mb-6">下記の方法をクリックしてお問い合わせください</p>
+                    
+                    <a href="tel:070-2350-7332" class="contact-method">
+                        <div class="contact-icon">
+                            <svg class="icon icon-lg text-white"><use href="#icon-phone"></use></svg>
+                        </div>
+                        <div class="contact-details">
+                            <h3>お電話でのお問い合わせ</h3>
+                            <p>070-2350-7332</p>
+                            <p class="text-sm text-gray-500 mt-1">平日 13:00〜19:00、土曜日 8:00〜18:00</p>
+                            <p class="text-xs text-primary font-medium mt-2">📞 クリックして電話をかける</p>
+                        </div>
+                    </a>
+                    
+                    <a href="mailto:goudouin62@outlook.jp" class="contact-method">
+                        <div class="contact-icon">
+                            <svg class="icon icon-lg text-white"><use href="#icon-mail"></use></svg>
+                        </div>
+                        <div class="contact-details">
+                            <h3>メールでのお問い合わせ</h3>
+                            <p>goudouin62@outlook.jp</p>
+                            <p class="text-sm text-gray-500 mt-1">24時間受付（返信は営業時間内）</p>
+                            <p class="text-xs text-primary font-medium mt-2">✉️ クリックしてメールを送る</p>
+                        </div>
+                    </a>
+                    
+                    <a href="https://line.me/ti/p/@merci-gakudo" class="contact-method">
+                        <div class="contact-icon" style="background: linear-gradient(135deg, #00B900, #00D900);">
+                            <svg class="icon icon-lg text-white" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <h3>LINEでのお問い合わせ</h3>
+                            <p>@merci-gakudo</p>
+                            <p class="text-sm text-gray-500 mt-1">友だち追加で簡単お問い合わせ</p>
+                            <p class="text-xs text-green-600 font-medium mt-2">💬 クリックしてLINEを開く</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Business Hours -->
+                <div class="contact-info-card">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                        <svg class="icon icon-lg mr-3 text-primary"><use href="#icon-clock"></use></svg>
+                        開所時間
+                    </h2>
+                    <div class="space-y-3 text-gray-700">
+                        <div class="flex justify-between">
+                            <span class="font-medium">平日</span>
+                            <span>13:00〜19:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-medium">土曜日</span>
+                            <span>8:00〜18:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-medium">日曜日・祝日</span>
+                            <span class="text-red-500">休所</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="contact-info-card">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">よくあるご質問</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Q. 見学はできますか？</h3>
+                            <p class="text-gray-600 text-sm">はい、事前にお電話でご予約いただければ見学可能です。</p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Q. 途中入会は可能ですか？</h3>
+                            <p class="text-gray-600 text-sm">はい、いつでも入会可能です。お気軽にお問い合わせください。</p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800 mb-2">Q. 延長保育はありますか？</h3>
+                            <p class="text-gray-600 text-sm">はい、平日19:00以降、土曜日18:00以降の延長保育も可能です。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <!--#include virtual="footer.shtml" -->
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // モバイルプルダウンメニューのトグル
+        const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+        mobileDropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = this.closest('.mobile-dropdown');
+                dropdown.classList.toggle('active');
+            });
+        });
+
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

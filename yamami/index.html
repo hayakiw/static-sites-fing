@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTQE39DBK3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-BTQE39DBK3');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAMAMI FARM ～鳥取県産シャインマスカット～</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon-180x180.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="img/apple-touch-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="img/apple-touch-icon-120x120.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #4caf50;
+            --base-white: #ffffff;
+            --accent-dark: #0b430b;
+            --light-green: #f1f8e9;
+        }
+
+        body {
+            font-family: 'Noto Serif JP', serif;
+            line-height: 1.8;
+            color: var(--accent-dark);
+            background-color: var(--base-white);
+        }
+
+        .header {
+            /* background: url('https://images.unsplash.com/photo-1464638681273-0962e9b53566?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center;*/
+            background: url('img/main.png') no-repeat center center;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--base-white);
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--base-white), transparent);
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .header img {
+            width: 20%;
+            margin-top:2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .header p {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            /* text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); */
+            text-shadow: 0 0 7px #fff,0 0 10px #fff;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            padding: 1.5rem;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+        }
+
+        .nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav ul li {
+            margin: 0 3rem;
+        }
+
+        .nav ul li a {
+            text-decoration: none;
+            color: var(--base-white);
+            font-weight: normal;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav.scrolled ul li a {
+            color: var(--accent-dark);
+        }
+
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--base-white);
+            transition: width 0.3s;
+        }
+
+        .nav.scrolled ul li a::after {
+            background-color: var(--primary-green);
+        }
+
+        .nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .section {
+            padding: 12rem 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 6rem;
+            color: var(--accent-dark);
+            font-size: 3rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .section.active h2 {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+
+        .about {
+            background-color: var(--base-white);
+        }
+
+        .products {
+            background-color: var(--base-white);
+        }
+
+        .testimonials {
+            background-color: var(--light-green);
+        }
+
+        .producer {
+            background-color: var(--light-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact {
+            background-color: var(--base-white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem; /* カード間の隙間 */
+            justify-items: center; /* センター寄せ */
+        }
+
+        .card {
+            background: var(--base-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(30px);
+            width: 100%;
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            height: 450px;
+            background-color: var(--light-green);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 2.5rem;
+            background: var(--base-white);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-content h3 {
+            color: var(--accent-dark);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 0.8rem;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .card-content p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--accent-dark);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background-color: var(--primary-green);
+            color: var(--base-white);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-dark);
+            color: var(--base-white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(11, 67, 11, 0.2);
+        }
+
+        .contact-info {
+            background: var(--base-white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            color: var(--accent-dark);
+        }
+
+        .contact-form {
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent-dark);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--base-white);
+            color: var(--accent-dark);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .nav ul li {
+                margin: 0 2rem;
+            }
+
+            .section {
+                padding: 8rem 2rem;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                background-color: rgba(255, 255, 255, 0.98);
+                padding: 1rem;
+                display: none;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 0;
+            }
+
+            .nav ul li {
+                margin: 1rem 0;
+            }
+
+            .nav ul li a {
+                font-size: 1.1rem;
+                color: var(--accent-dark);
+            }
+
+            .nav ul li a::after {
+                background-color: var(--primary-green);
+            }
+
+            .section {
+                padding: 6rem 1.5rem;
+            }
+
+            .section h2 {
+                font-size: 2.5rem;
+                margin-bottom: 4rem;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .image-container {
+                height: 350px;
+            }
+
+            .card-content {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .header img {
+                margin-top: 0em;
+                width: 50%;
+            }
+
+            .header p {
+                font-size: 1.8rem;
+            }
+
+            .section h2 {
+                font-size: 1.8rem;
+            }
+
+            .image-container {
+                height: 250px;
+            }
+
+            .card-content {
+                padding: 1.2rem;
+            }
+
+            .card-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .contact-info {
+                padding: 1.5rem 1rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ナビゲーションの改善 */
+        .nav-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1001;
+            width: 44px;
+            height: 44px;
+            /* background: var(--primary-green); */
+            background: linear-gradient(135deg, #d1f7b5, #2e9b13);
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 10px;
+            padding-top: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 769px) {
+            .nav-toggle {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+        }
+
+        .nav-toggle span {
+            display: block;
+            position: relative;
+            width: 24px;
+            height: 2px;
+            background: white;
+            transition: all 0.4s;
+        }
+
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: white;
+            transition: all 0.4s;
+        }
+
+        .nav-toggle span::before {
+            transform: translateY(-8px);
+        }
+
+        .nav-toggle span::after {
+            transform: translateY(8px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background: rgba(255, 255, 255, 0.98);
+                transition: right 0.4s;
+                padding-top: 4rem;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                overflow-y: auto;
+                z-index: 1000;
+            }
+
+            .nav.scrolled {
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .nav.active {
+                right: 0;
+                display:inline-block;
+            }
+
+            .nav-toggle.active span {
+                background: transparent;
+            }
+
+            .nav-toggle.active span::before {
+                transform: rotate(45deg);
+            }
+
+            .nav-toggle.active span::after {
+                transform: rotate(-45deg);
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem 0;
+            }
+            
+            .nav ul li {
+                margin: 1.5rem 0;
+            }
+            
+            .nav ul li a {
+                font-size: 1.2rem;
+                color: var(--accent-dark);
+                display: inline-block;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        .submit-btn {
+            background-color: var(--primary-green);
+            color: var(--base-white);
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-dark);
+            color: var(--base-white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(11, 67, 11, 0.2);
+        }
+
+        .contact-methods {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .price {
+            color: var(--primary-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        /* お客様の声のスタイル */
+        .testimonial-card {
+            background: var(--base-white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testimonial-content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .testimonial-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--accent-dark);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info {
+            flex-grow: 1;
+        }
+
+        .author-name {
+            color: var(--primary-green);
+            font-weight: bold;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-title {
+            font-size: 0.9rem;
+            color: var(--accent-dark);
+            opacity: 0.8;
+        }
+
+        .rating {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+        }
+
+        footer {
+            background-color: var(--accent-dark);
+            color: var(--base-white);
+            text-align: center;
+            padding: 3rem;
+        }
+
+        /* アニメーション関連のスタイル */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* スクロールアニメーション */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        .scroll-fade.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 1s ease;
+        }
+
+        .scroll-fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 1s ease;
+        }
+
+        .scroll-fade-left.active,
+        .scroll-fade-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-600 { transition-delay: 0.6s; }
+
+        /* 生産者紹介のスタイル */
+        .producer-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .producer-image {
+            flex: 0 0 400px;
+            position: relative;
+        }
+
+        .producer-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .producer-info {
+            flex: 1;
+        }
+
+        .producer-name {
+            font-size: 2.5rem;
+            color: var(--accent-dark);
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .producer-title {
+            font-size: 1.2rem;
+            color: var(--primary-green);
+            margin-bottom: 2rem;
+        }
+
+        .producer-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--accent-dark);
+        }
+
+        .producer-motto {
+            font-style: italic;
+            color: var(--accent-dark);
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .producer-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--base-white);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            color: var(--primary-green);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--accent-dark);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .producer-content {
+                flex-direction: column;
+                /* padding: 0 2rem; */
+                gap: 2rem;
+            }
+
+            .producer-image {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .producer-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .producer-image img {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .producer-stats {
+                /* grid-template-columns: 1fr; */
+            }
+        }
+
+        /* 農園についてのグリッド設定 */
+        .about .grid {
+            grid-template-columns: repeat(2, 1fr); /* 2つ横並び */
+            max-width: 1000px; /* コンテンツの最大幅を制限 */
+            margin: 0 auto;
+        }
+
+        .about .card {
+            max-width: 450px;
+        }
+
+        .about .image-container {
+            height: 315px; /* 元の高さ450pxの70%（30%マイナス） */
+        }
+
+        /* 商品紹介のグリッド設定 */
+        .products .grid {
+            grid-template-columns: repeat(3, 1fr); /* 3つ横並び */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products .card {
+            max-width: 350px; /* すべてのカードの幅を統一 */
+            transition: all 0.4s ease;
+        }
+
+        .products .image-container {
+            height: 315px; /* 元の高さ450pxの70%（30%マイナス） */
+        }
+
+        /* お客様の声のグリッド設定 */
+        .testimonials .grid {
+            grid-template-columns: repeat(3, 1fr); /* 3つ横並び */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials .card,
+        .testimonial-card {
+            max-width: 350px;
+        }
+
+        /* レスポンシブスタイルの最適化 */
+        @media (max-width: 1200px) {
+            .products .grid,
+            .testimonials .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .products .card,
+            .testimonial-card {
+                max-width: 300px;
+            }
+            
+            .image-container {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products .grid,
+            .testimonials .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section {
+                padding: 8rem 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about .grid {
+                grid-template-columns: 1fr; /* 1つ縦並び */
+            }
+            
+            .products .grid,
+            .testimonials .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .products .card,
+            .testimonial-card {
+                max-width: 100%;
+            }
+            
+            .image-container {
+                height: 280px;
+            }
+            
+            .nav {
+                background-color: rgba(255, 255, 255, 0.98);
+                padding: 1rem;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 0;
+            }
+            
+            .nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .nav ul li a {
+                font-size: 1.1rem;
+                color: var(--accent-dark);
+            }
+            
+            .section {
+                padding: 6rem 1.5rem;
+            }
+            
+            .section h2 {
+                font-size: 2.5rem;
+                margin-bottom: 4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products .grid,
+            .testimonials .grid {
+                grid-template-columns: 1fr; /* 1つ縦並び */
+            }
+            
+            .products .card,
+            .testimonial-card {
+                max-width: 100%;
+            }
+            
+            .image-container {
+                height: 250px;
+            }
+            
+            .card-content {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header p {
+                font-size: 1.8rem;
+            }
+            
+            .parallax-content {
+                padding: 2rem;
+            }
+            
+            .parallax-content h3 {
+                font-size: 1.8rem;
+            }
+            
+            .season-timeline {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .timeline-item {
+                margin: 1rem;
+            }
+        }
+
+        /* 商品紹介の価格スタイル */
+        .products .price {
+            margin-top: 1.5rem;
+            font-size: 1.4rem;
+            display: inline-block;
+            background-color: rgba(76, 175, 80, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        /* LINEボタンスタイル */
+        .line-btn {
+            display: inline-block;
+            background-color: #06C755;
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(6, 199, 85, 0.3);
+        }
+
+        .line-btn:hover {
+            background-color: #05a648;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(6, 199, 85, 0.4);
+        }
+
+        .line-btn i {
+            margin-right: 8px;
+        }
+
+        /* パララックスエフェクト用のスタイル */
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .parallax-content {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 3rem;
+            border-radius: 10px;
+            max-width: 1000px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+
+        .parallax-content h3 {
+            color: var(--accent-dark);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            white-space: nowrap;
+            padding: 0 2rem;
+        }
+
+        .parallax-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 商品購入ボタン（常時表示） */
+        .floating-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            opacity: 0;
+        }
+
+        .purchase-btn {
+            display: inline-block;
+            background-color: #afa64c;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .purchase-btn:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* シーズンカレンダー */
+        .season-calendar {
+            background-color: var(--light-green);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .calendar-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .scroll-indicator {
+            display: none;
+        }
+
+        .calendar-title {
+            color: var(--accent-dark);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .calendar-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+
+        .season-timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .season-timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #e0f7fa, var(--primary-green), #e0f7fa);
+            z-index: 1;
+        }
+
+        .timeline-item {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 120px;
+        }
+
+        .timeline-month {
+            background-color: var(--base-white);
+            border: 2px solid var(--primary-green);
+            color: var(--accent-dark);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-status {
+            font-size: 0.9rem;
+            color: var(--accent-dark);
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .growth {
+            color: #4caf50;
+        }
+
+        .harvest {
+            color: #ff9800;
+        }
+
+        .dormant {
+            color: #9e9e9e;
+        }
+
+        .calendar-note {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--accent-dark);
+            font-style: italic;
+        }
+
+        /* モバイルメニューの背景オーバーレイ */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .season-timeline {
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                gap: 1rem;
+                overflow-x: auto;
+                padding: 1rem 0;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+
+            .season-timeline::-webkit-scrollbar {
+                display: none;
+            }
+
+            .timeline-item {
+                width: 120px;
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .timeline-month {
+                width: 50px;
+                height: 50px;
+                font-size: 0.9rem;
+            }
+
+            .timeline-status {
+                font-size: 0.8rem;
+                padding: 0.3rem;
+            }
+
+            .calendar-container {
+                padding: 1.5rem;
+                overflow: hidden;
+            }
+
+            .calendar-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .calendar-note {
+                font-size: 0.8rem;
+                margin-top: 1.5rem;
+            }
+
+            .scroll-indicator {
+                display: block;
+                position: absolute;
+                right: 1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--primary-green);
+                animation: bounceRight 1.5s infinite;
+                font-size: 1.5rem;
+            }
+
+            @keyframes bounceRight {
+                0%, 100% {
+                    transform: translateY(-50%) translateX(0);
+                }
+                50% {
+                    transform: translateY(-50%) translateX(5px);
+                }
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timeline-item {
+                width: 100%;
+                margin: 0.5rem 0;
+            }
+
+            .timeline-month {
+                width: 45px;
+                height: 45px;
+                font-size: 0.8rem;
+            }
+
+            .timeline-status {
+                font-size: 0.75rem;
+            }
+
+            .calendar-container {
+                padding: 1rem;
+            }
+
+            .calendar-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .parallax-content {
+                padding: 2rem 1rem;
+                max-width: 90%;
+            }
+
+            .parallax-content h3 {
+                font-size: 1.8rem;
+                white-space: normal;
+                padding: 0 1rem;
+            }
+
+            .parallax-content p {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .parallax-content {
+                padding: 1.5rem 1rem;
+            }
+
+            .parallax-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .parallax-content p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-toggle">
+        <span></span>
+    </div>
+    
+    <div class="menu-overlay"></div>
+
+    <nav class="nav">
+        <ul>
+            <li><a href="#home">ホーム</a></li>
+            <li><a href="#about">農園について</a></li>
+            <li><a href="#products">商品紹介</a></li>
+            <li><a href="#testimonials">お客様の声</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="header">
+        <img src="img/logo.png" alt="Yamami Farm">
+        <p>山が育んだ、緑の宝石</p>
+        <a href="#products" class="btn">商品を見る</a>
+    </header>
+
+    <section id="about" class="section about">
+        <div class="container">
+            <h2 class="scroll-fade">農園について</h2>
+            <div class="grid">
+                <div class="card scroll-fade-left">
+                    <div class="image-container">
+                        <img src="img/about01.jpg" alt="シャインマスカット" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>受け継がれる伝統</h3>
+                            <p>代々続く柿農家として培った知恵と技術。<br>
+                                その想いをシャインマスカットにも込め、ひと房ずつ丁寧に育てています。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card scroll-fade-right">
+                    <div class="image-container">
+                        <img src="img/about02.jpg" alt="収穫の様子">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>山の恵</h3>
+                            <p>鳥取県南部町の自然が育んだ、甘く濃厚なシャインマスカット。山の恵みがぎゅっと詰まった、自慢のひと粒です。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- パララックスセクションの追加 (農園についてと生産者紹介の間) -->
+    <div class="parallax-section" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1602330102257-04c00af50c1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+        <div class="parallax-content">
+            <h3>「自然の力を活かした高品質なぶどう栽培」</h3>
+            <p>「山の恵みが生む、濃厚な味わい」<br>
+                標高が高い場所ならではの昼夜の寒暖差、澄んだ空気、<br>
+                きれいな水を活かし、濃厚な甘みと豊かな香りのぶどうを育てる。</p>
+        </div>
+    </div>
+
+    <section id="producer" class="section producer">
+        <div class="container">
+            <h2 class="scroll-fade">生産者紹介</h2>
+            <div class="producer-content">
+                <div class="producer-image scroll-fade-left">
+                    <img src="img/person.jpg" alt="井田充洋" loading="lazy">
+                </div>
+                <div class="producer-info scroll-fade-right">
+                    <h3 class="producer-name">井田 充洋</h3>
+                    <p class="producer-title">シャインマスカット愛が止まらない</p>
+                    <p class="producer-motto">"ぶどうオタク"農家</p>
+                    <p class="producer-description">
+                        子どもの頃からぶどうに夢中。気がつけば、畑と研究書に囲まれた毎日。<br>
+                        品種の違いはもちろん、糖度・食感・香りのバランスまで徹底的にこだわり抜く"ぶどうオタク"が、<br>
+                        特に惚れ込んだのがシャインマスカット。<br>
+                        自分が「最高」と思える一房を作るため、今日も畑で試行錯誤を重ねています。<br>
+                        美味しさへの情熱は、まさにプロフェッショナルそのものです。
+                    </p>
+                    <div class="producer-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">6年</div>
+                            <div class="stat-label">シャインマスカット栽培経験</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1位</div>
+                            <div class="stat-label">南部町ふるさと納税</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">82%</div>
+                            <div class="stat-label">リピート率</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- シーズンカレンダーの追加 (生産者紹介と商品紹介の間) -->
+    <div class="season-calendar">
+        <div class="calendar-container">
+            <h3 class="calendar-title">シーズンカレンダー</h3>
+            <p>ぶどうの生育状況と収穫時期をご案内します</p>
+            
+            <div class="season-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-month">1月</div>
+                    <div class="timeline-status dormant">休眠期</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-month">3月</div>
+                    <div class="timeline-status growth">発芽</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-month">5月</div>
+                    <div class="timeline-status growth">開花</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-month">7月</div>
+                    <div class="timeline-status growth">生育期</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-month">9月</div>
+                    <div class="timeline-status harvest">収穫期</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-month">11月</div>
+                    <div class="timeline-status dormant">落葉期</div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            
+            <p><strong>シャインマスカットの最盛期: 8月下旬〜10月初旬</strong></p>
+            <p class="calendar-note">※天候や生育状況により、収穫時期が前後する場合がございます。</p>
+            <div style="margin-top: 2rem;">
+                <a href="#products" class="btn">商品を見る</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="products" class="section products">
+        <div class="container">
+            <h2 class="scroll-fade">商品紹介</h2>
+            <div class="grid">
+                <div class="card scroll-fade delay-200">
+                    <div class="image-container">
+                        <img src="img/product01.png" alt="シャインマスカット">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>シャインマスカット</h3>
+                            <p>甘くてみずみずしい、南部町産シャインマスカット。<br>
+大粒で皮ごと食べられ、贈り物にもぴったりです。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card scroll-fade delay-400">
+                    <div class="image-container">
+                        <img src="img/product02.jpg" alt="巨峰">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>巨峰</h3>
+                            <p>濃厚な甘さとほどよい酸味が魅力の巨峰。<br>
+                            果汁たっぷりで、口いっぱいに広がる深い味わいをお楽しみいただけます。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card scroll-fade delay-600">
+                    <div class="image-container">
+                        <img src="img/product03.png" alt="シャインマスカット＆巨峰">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <h3>シャインマスカット＆巨峰</h3>
+                            <p>甘くて爽やかなシャインマスカットと、濃厚でコクのある巨峰。<br>
+                            2つの美味しさを一度に楽しめる、贅沢な詰め合わせです。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <h2 class="scroll-fade">お客様の声</h2>
+            <div class="grid">
+                <div class="testimonial-card scroll-fade delay-200">
+                    <div class="testimonial-content">
+                        <div class="testimonial-image">
+                            <img src="img/testimonial1.png" alt="Testimonial 1">
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <p class="testimonial-text">シャインマスカットと巨峰の詰め合わせを購入しました。どちらも粒が大きく、甘みが強くて本当に美味しかったです。来年も必ず注文させていただきます。丁寧な対応にも感謝しています。</p>
+                        <div class="author-info">
+                            <div class="author-name">足羽 翼 様</div>
+                            <div class="author-title">鳥取県 / 自分用</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card scroll-fade delay-400">
+                    <div class="testimonial-content">
+                        <div class="testimonial-image">
+                            <img src="img/testimonial2.png" alt="Testimonial 2">
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <p class="testimonial-text">シャインマスカットはそのままでも美しいですが、料理に添えることで一皿全体が華やかになります。当店ではデザートはもちろん、前菜の彩りにも使用しており、お客様からも"見た目が美しい"とご好評いただいております。味も甘く爽やかで、料理の印象を引き立ててくれる、まさにプロの現場で活躍する一品です。</p>
+                        <div class="author-info">
+                            <div class="author-name">岩田 達矢 様</div>
+                            <div class="author-title">鳥取県 / 料理人</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card scroll-fade delay-600">
+                    <div class="testimonial-content">
+                        <div class="testimonial-image">
+                            <img src="img/testimonial3.png" alt="Testimonial 3">
+                        </div>
+                        <div class="rating">★★★★★</div>
+                        <p class="testimonial-text">贈答用に購入しましたが、見た目の美しさと味の良さに感動しました。相手の方にも大変喜んでいただき、とても嬉しかったです。丁寧な包装と迅速な対応にも感謝しています。</p>
+                        <div class="author-info">
+                            <div class="author-name">渡邉 隼基 様</div>
+                            <div class="author-title">鳥取県 / 贈答用</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="scroll-fade">お問い合わせ</h2>
+            <div class="contact-info scroll-fade">
+                <div class="contact-methods">
+                    <p>お気軽にお問い合わせください</p>
+                    <p><i class="fas fa-mobile-alt"></i> LINE公式アカウントでのお問い合わせが最も早く対応できます</p>
+                    <p>下のボタンからLINEで友だち追加してください</p>
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <a href="https://lin.ee/VdXuMlr" target="_blank" rel="noopener noreferrer" class="line-btn">
+                            <i class="fab fa-line"></i>LINE友だち追加
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <a href="https://www.instagram.com/yamami802/" target="_blank" rel="noopener noreferrer" style="color: var(--base-white); text-decoration: none; font-size: 1.5rem;">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+        <p>&copy; 2025 Yamami Farm All Rights Reserved.</p>
+    </footer>
+
+    <!-- 常時表示の商品購入ボタン -->
+    <div class="floating-button">
+        <a href="https://ya-mami.stores.jp" target="_blank" rel="noopener noreferrer" class="purchase-btn">
+            <i class="fas fa-shopping-cart"></i> 今すぐ購入
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nav = document.querySelector('.nav');
+            const navToggle = document.querySelector('.nav-toggle');
+            const menuOverlay = document.querySelector('.menu-overlay');
+
+            // スクロールイベントの処理
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // ナビゲーショントグルの処理
+            navToggle.addEventListener('click', function() {
+                nav.classList.toggle('active');
+                navToggle.classList.toggle('active');
+                menuOverlay.classList.toggle('active');
+                document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+            });
+
+            // メニューリンクをクリックしたらナビゲーションを閉じる
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('active');
+                    navToggle.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+            
+            // オーバーレイをクリックしたらメニューを閉じる
+            menuOverlay.addEventListener('click', () => {
+                nav.classList.remove('active');
+                navToggle.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            // 初期状態ではメニューを非表示に（モバイル用）
+            function checkScreenSize() {
+                if (window.innerWidth <= 768) {
+                    nav.classList.remove('active');
+                    navToggle.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            // 画面サイズのチェックを実行
+            checkScreenSize();
+            
+            // 画面サイズが変わったときの処理
+            window.addEventListener('resize', checkScreenSize);
+
+            // スムーズスクロール
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // アニメーション要素の表示処理
+            function handleIntersection(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // セクションのアクティブ化
+                        entry.target.classList.add('active');
+                        
+                        // セクション内のアニメーション要素を処理
+                        const elements = entry.target.querySelectorAll('.scroll-fade, .scroll-fade-left, .scroll-fade-right, .card, .testimonial-card');
+                        elements.forEach((element, index) => {
+                            setTimeout(() => {
+                                element.classList.add('active');
+                            }, index * 200);
+                        });
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }
+
+            // Intersection Observer の設定
+            const options = {
+                root: null,
+                rootMargin: '-50px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver(handleIntersection, options);
+
+            // アニメーション対象の要素を監視
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // 初期表示時に最初のセクションをアクティブにする
+            const firstSection = document.querySelector('.section');
+            if (firstSection) {
+                firstSection.classList.add('active');
+                // 最初のセクション内の要素も表示
+                const firstElements = firstSection.querySelectorAll('.scroll-fade, .scroll-fade-left, .scroll-fade-right, .card, .testimonial-card');
+                firstElements.forEach((element, index) => {
+                    setTimeout(() => {
+                        element.classList.add('active');
+                    }, index * 200);
+                });
+            }
+        });
+
+        // フローティングボタンのスクロール表示制御
+        const floatingButton = document.querySelector('.floating-button');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                floatingButton.style.opacity = '1';
+                floatingButton.style.transform = 'translateY(0)';
+            } else {
+                floatingButton.style.opacity = '0';
+                floatingButton.style.transform = 'translateY(100px)';
+            }
+        });
+
+        // 初期状態は非表示
+        floatingButton.style.opacity = '0';
+        floatingButton.style.transform = 'translateY(100px)';
+        floatingButton.style.transition = 'all 0.3s ease-in-out';
+
+
+    </script>
+</body>
+</html> 

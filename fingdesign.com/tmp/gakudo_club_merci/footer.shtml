@@ -1,0 +1,62 @@
+<footer class="bg-gray-900 text-white py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h4 class="text-2xl font-bold text-primary mb-4">学童クラブメルシー</h4>
+<p class="text-gray-300 mb-4">子どもが安心して、のびのび育つ場所</p>
+<div class="text-sm text-gray-400">
+<p>〒689-3553</p>
+<p>鳥取県西伯郡日吉津村日吉84-1</p>
+<p>T&Yビル 2階6号室</p>
+</div>
+</div>
+<div>
+<h5 class="font-semibold mb-4">サイトマップ</h5>
+<ul class="space-y-2 text-sm text-gray-300">
+<li><a href="index.shtml#about" class="hover:text-primary transition-colors">メルシーとは</a></li>
+<li><a href="events" class="hover:text-primary transition-colors">1日の流れ・年間行事</a></li>
+<li><a href="entry" class="hover:text-primary transition-colors">入会案内</a></li>
+<li><a href="contact" class="hover:text-primary transition-colors">お問い合わせ</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-semibold mb-4">お問い合わせ</h5>
+<div class="space-y-2 text-sm text-gray-300">
+<div class="flex items-center space-x-2">
+<div class="w-4 h-4 flex items-center justify-center">
+<svg class="icon icon-sm">
+  <use href="#icon-phone-header"></use>
+</svg>
+</div>
+<span>070-2350-7332</span>
+</div>
+<!-- div class="flex items-center space-x-2">
+<div class="w-4 h-4 flex items-center justify-center">
+<svg class="icon icon-sm">
+  <use href="#icon-mail"></use>
+</svg>
+</div>
+<span>goudouin62@outlook.jp</span>
+</div -->
+</div>
+<div class="mt-6">
+<h5 class="font-semibold mb-4">SNS</h5>
+<div class="flex items-center space-x-2">
+<a href="https://www.instagram.com/gakudoumerci/" target="_blank" rel="noopener noreferrer" 
+   class="flex items-center space-x-2 text-gray-300 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<svg class="icon icon-md">
+  <use href="#icon-instagram"></use>
+</svg>
+</div>
+<span class="text-sm">@gakudoumerci</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+<p>&copy; 2025 学童クラブ メルシー. All rights reserved.</p>
+</div>
+</div>
+</footer>

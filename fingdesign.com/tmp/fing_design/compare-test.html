@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>背景比較テスト - Fing Design</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            overflow-x: hidden;
+            font-family: Arial, sans-serif;
+        }
+        
+        .test-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .test-section {
+            border: 2px solid #4fc3f7;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .test-title {
+            background: linear-gradient(135deg, #4fc3f7, #2196f3);
+            color: white;
+            padding: 15px;
+            margin: 0;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+        }
+        
+        .test-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0a0a0a;
+        }
+        
+        .controls {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .control-group label {
+            color: white;
+            font-size: 14px;
+            min-width: 80px;
+        }
+        
+        .control-group input[type="range"] {
+            width: 100px;
+        }
+        
+        .value-display {
+            color: #4fc3f7;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .toggle-button {
+            background: linear-gradient(135deg, #4fc3f7, #2196f3);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(79, 195, 247, 0.4);
+        }
+        
+        .toggle-button.active {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+        
+        .info-panel {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px;
+            border-top: 1px solid #4fc3f7;
+        }
+        
+        .info-panel h3 {
+            margin: 0 0 10px 0;
+            color: #4fc3f7;
+        }
+        
+        .info-panel p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .control-group {
+                justify-content: space-between;
+            }
+            
+            .canvas-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <!-- バージョン1: hero-bg.pngあり -->
+        <div class="test-section">
+            <h2 class="test-title">バージョン1: hero-bg.pngあり</h2>
+            <div class="canvas-container">
+                <canvas id="canvasWithImage" class="test-canvas"></canvas>
+            </div>
+            <div class="controls">
+                <div class="control-group">
+                    <label>透明度:</label>
+                    <input type="range" id="opacity1" min="0" max="100" value="8">
+                    <span class="value-display" id="opacityValue1">8%</span>
+                </div>
+                <div class="control-group">
+                    <label>粒子数:</label>
+                    <input type="range" id="particles1" min="10" max="200" value="110">
+                    <span class="value-display" id="particlesValue1">110</span>
+                </div>
+                <div class="control-group">
+                    <label>接続距離:</label>
+                    <input type="range" id="distance1" min="30" max="150" value="80">
+                    <span class="value-display" id="distanceValue1">80</span>
+                </div>
+                <button class="toggle-button active" id="toggleImage1">画像ON</button>
+            </div>
+            <div class="info-panel">
+                <h3>特徴</h3>
+                <p>• hero-bg.pngが薄く透過表示される</p>
+                <p>• 背景画像のテクスチャが動的背景と融合</p>
+                <p>• より深みのある美しい背景</p>
+            </div>
+        </div>
+
+        <!-- バージョン2: hero-bg.pngなし -->
+        <div class="test-section">
+            <h2 class="test-title">バージョン2: hero-bg.pngなし</h2>
+            <div class="canvas-container">
+                <canvas id="canvasWithoutImage" class="test-canvas"></canvas>
+            </div>
+            <div class="controls">
+                <div class="control-group">
+                    <label>透明度:</label>
+                    <input type="range" id="opacity2" min="0" max="100" value="8" disabled>
+                    <span class="value-display" id="opacityValue2">8%</span>
+                </div>
+                <div class="control-group">
+                    <label>粒子数:</label>
+                    <input type="range" id="particles2" min="10" max="200" value="110">
+                    <span class="value-display" id="particlesValue2">110</span>
+                </div>
+                <div class="control-group">
+                    <label>接続距離:</label>
+                    <input type="range" id="distance2" min="30" max="150" value="80">
+                    <span class="value-display" id="distanceValue2">80</span>
+                </div>
+                <button class="toggle-button" id="toggleImage2">画像OFF</button>
+            </div>
+            <div class="info-panel">
+                <h3>特徴</h3>
+                <p>• 純粋な水色グラデーション背景</p>
+                <p>• 粒子と接続線のみのシンプルな背景</p>
+                <p>• 軽量でパフォーマンスが良い</p>
+            </div>
+        </div>
+
+        <!-- 比較説明 -->
+        <div class="test-section">
+            <h2 class="test-title">比較説明</h2>
+            <div class="info-panel">
+                <h3>使い分けのポイント</h3>
+                <p><strong>hero-bg.pngあり:</strong> より洗練された見た目、ブランドイメージの強化、視覚的な深み</p>
+                <p><strong>hero-bg.pngなし:</strong> シンプルで軽量、パフォーマンス重視、モダンな印象</p>
+                <br>
+                <h3>設定可能項目</h3>
+                <p>• <strong>透明度:</strong> 背景画像の表示強度（0-100%）</p>
+                <p>• <strong>粒子数:</strong> 動的背景の粒子の数（10-150個）</p>
+                <p>• <strong>接続距離:</strong> 粒子間の接続線の最大距離（30-150px）</p>
+                <p>• <strong>画像ON/OFF:</strong> 背景画像の表示/非表示切り替え</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 共通の設定
+        let globalSettings = {
+            opacity: 0.08,
+            particles: 100,
+            distance: 100,
+            showImage: true
+        };
+
+        // バージョン1: 画像あり
+        class BackgroundWithImage {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.image = null;
+                this.settings = { ...globalSettings };
+                
+                this.init();
+            }
+            
+            init() {
+                this.loadImage();
+                this.setupCanvas();
+                this.createParticles();
+                this.animate();
+            }
+            
+            loadImage() {
+                this.image = new Image();
+                this.image.onload = () => console.log('Image loaded for', this.canvas.id);
+                this.image.src = 'images/hero-bg.png';
+            }
+            
+            setupCanvas() {
+                const resize = () => {
+                    this.canvas.width = this.canvas.parentElement.clientWidth;
+                    this.canvas.height = this.canvas.parentElement.clientHeight;
+                };
+                resize();
+                window.addEventListener('resize', resize);
+            }
+            
+            createParticles() {
+                this.particles = [];
+                const count = this.settings.particles;
+                for (let i = 0; i < count; i++) {
+                    this.particles.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        vx: (Math.random() - 0.5) * 2,
+                        vy: (Math.random() - 0.5) * 2,
+                        size: Math.random() * 3 + 1,
+                        opacity: Math.random() * 0.8 + 0.2
+                    });
+                }
+            }
+            
+            animate() {
+                // 背景をクリア
+                const gradient = this.ctx.createRadialGradient(
+                    this.canvas.width / 2, this.canvas.height / 2, 0,
+                    this.canvas.width / 2, this.canvas.height / 2, Math.max(this.canvas.width, this.canvas.height) / 2
+                );
+                gradient.addColorStop(0, 'rgba(135, 206, 235, 0.9)');
+                gradient.addColorStop(0.3, 'rgba(100, 149, 237, 0.7)');
+                gradient.addColorStop(0.7, 'rgba(70, 130, 180, 0.5)');
+                gradient.addColorStop(1, 'rgba(25, 25, 112, 0.3)');
+                
+                this.ctx.fillStyle = gradient;
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // 画像を表示（設定に応じて）
+                if (this.settings.showImage && this.image && this.image.complete) {
+                    this.ctx.save();
+                    this.ctx.globalAlpha = this.settings.opacity;
+                    
+                    const imgAspect = this.image.width / this.image.height;
+                    const canvasAspect = this.canvas.width / this.canvas.height;
+                    
+                    let drawWidth, drawHeight, offsetX, offsetY;
+                    
+                    if (imgAspect > canvasAspect) {
+                        drawHeight = this.canvas.height;
+                        drawWidth = drawHeight * imgAspect;
+                        offsetX = (this.canvas.width - drawWidth) / 2;
+                        offsetY = 0;
+                    } else {
+                        drawWidth = this.canvas.width;
+                        drawHeight = drawWidth / imgAspect;
+                        offsetX = 0;
+                        offsetY = (this.canvas.height - drawHeight) / 2;
+                    }
+                    
+                    this.ctx.drawImage(this.image, offsetX, offsetY, drawWidth, drawHeight);
+                    this.ctx.restore();
+                }
+                
+                // 接続線を描画
+                this.ctx.save();
+                this.ctx.strokeStyle = 'rgba(135, 206, 235, 0.6)';
+                this.ctx.lineWidth = 1.5;
+                this.ctx.globalAlpha = 0.4;
+                
+                for (let i = 0; i < this.particles.length; i++) {
+                    for (let j = i + 1; j < this.particles.length; j++) {
+                        const dx = this.particles[i].x - this.particles[j].x;
+                        const dy = this.particles[i].y - this.particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < this.settings.distance) {
+                            this.ctx.beginPath();
+                            this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
+                            this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
+                            this.ctx.stroke();
+                        }
+                    }
+                }
+                this.ctx.restore();
+                
+                // 粒子を描画・移動
+                this.particles.forEach(particle => {
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+                    
+                    if (particle.x <= 0 || particle.x >= this.canvas.width) particle.vx *= -1;
+                    if (particle.y <= 0 || particle.y >= this.canvas.height) particle.vy *= -1;
+                    
+                    this.ctx.save();
+                    this.ctx.globalAlpha = particle.opacity;
+                    
+                    const particleGradient = this.ctx.createRadialGradient(
+                        particle.x, particle.y, 0,
+                        particle.x, particle.y, particle.size
+                    );
+                    particleGradient.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+                    particleGradient.addColorStop(0.5, 'rgba(135, 206, 235, 0.8)');
+                    particleGradient.addColorStop(1, 'rgba(100, 149, 237, 0.3)');
+                    
+                    this.ctx.fillStyle = particleGradient;
+                    this.ctx.beginPath();
+                    this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    this.ctx.fill();
+                    this.ctx.restore();
+                });
+                
+                requestAnimationFrame(() => this.animate());
+            }
+            
+            updateSettings(newSettings) {
+                this.settings = { ...this.settings, ...newSettings };
+                if (newSettings.particles !== undefined) {
+                    this.createParticles();
+                }
+            }
+        }
+
+        // バージョン2: 画像なし
+        class BackgroundWithoutImage extends BackgroundWithImage {
+            loadImage() {
+                // 画像を読み込まない
+                this.image = null;
+            }
+        }
+
+        // 初期化
+        document.addEventListener('DOMContentLoaded', function() {
+            const bgWithImage = new BackgroundWithImage('canvasWithImage');
+            const bgWithoutImage = new BackgroundWithoutImage('canvasWithoutImage');
+            
+            // コントロールの設定
+            setupControls('1', bgWithImage);
+            setupControls('2', bgWithoutImage);
+        });
+
+        function setupControls(version, background) {
+            const opacitySlider = document.getElementById(`opacity${version}`);
+            const particlesSlider = document.getElementById(`particles${version}`);
+            const distanceSlider = document.getElementById(`distance${version}`);
+            const toggleButton = document.getElementById(`toggleImage${version}`);
+            
+            // 透明度
+            opacitySlider.addEventListener('input', function() {
+                const value = this.value / 100;
+                document.getElementById(`opacityValue${version}`).textContent = this.value + '%';
+                background.updateSettings({ opacity: value });
+            });
+            
+            // 粒子数
+            particlesSlider.addEventListener('input', function() {
+                document.getElementById(`particlesValue${version}`).textContent = this.value;
+                background.updateSettings({ particles: parseInt(this.value) });
+            });
+            
+            // 接続距離
+            distanceSlider.addEventListener('input', function() {
+                document.getElementById(`distanceValue${version}`).textContent = this.value;
+                background.updateSettings({ distance: parseInt(this.value) });
+            });
+            
+            // 画像ON/OFF
+            toggleButton.addEventListener('click', function() {
+                const isActive = this.classList.contains('active');
+                this.classList.toggle('active');
+                
+                if (isActive) {
+                    this.textContent = '画像OFF';
+                    this.classList.remove('active');
+                    background.updateSettings({ showImage: false });
+                } else {
+                    this.textContent = '画像ON';
+                    this.classList.add('active');
+                    background.updateSettings({ showImage: true });
+                }
+            });
+        }
+    </script>
+</body>
+</html>

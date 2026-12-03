@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学童クラブ メルシー | 子どもが安心して、のびのび育つ場所</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="icons.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#FFB74D',
+secondary: '#4FC3F7'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+</head>
+<body class="font-sans">
+<!-- SVGアイコン定義 -->
+<svg style="display: none;">
+  <defs>
+    <!-- 電話アイコン -->
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </symbol>
+    <!-- メニューアイコン -->
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+    </symbol>
+    <!-- 目アイコン -->
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+    </symbol>
+    <!-- ユーザーアイコン -->
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+    </symbol>
+    <!-- ホームアイコン -->
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+    </symbol>
+    <!-- カレンダーアイコン -->
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+    </symbol>
+    <!-- 本アイコン -->
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+    </symbol>
+    <!-- 家族アイコン -->
+    <symbol id="icon-family" viewBox="0 0 24 24">
+      <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H17c-.8 0-1.54.37-2.01.99L12 11l-2.99-2.01A2.5 2.5 0 0 0 7 8H5.46c-.8 0-1.54.37-2.01.99L1 15.5V22h2v-6h2.5l2.5-7.5h2l2.5 7.5H13v6h2v-6h2.5l2.5-7.5h2l2.5 7.5H22v6h2z"/>
+    </symbol>
+    <!-- パレットアイコン -->
+    <symbol id="icon-palette" viewBox="0 0 24 24">
+      <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+    </symbol>
+    <!-- 走るアイコン -->
+    <symbol id="icon-run" viewBox="0 0 24 24">
+      <path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/>
+    </symbol>
+    <!-- 時間アイコン -->
+    <symbol id="icon-time" viewBox="0 0 24 24">
+      <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+      <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+    </symbol>
+    <!-- 禁止アイコン -->
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+    </symbol>
+    <!-- 学校アイコン -->
+    <symbol id="icon-school" viewBox="0 0 24 24">
+      <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+    </symbol>
+    <!-- グループアイコン -->
+    <symbol id="icon-group" viewBox="0 0 24 24">
+      <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H17c-.8 0-1.54.37-2.01.99L12 11l-2.99-2.01A2.5 2.5 0 0 0 7 8H5.46c-.8 0-1.54.37-2.01.99L1 15.5V22h2v-6h2.5l2.5-7.5h2l2.5 7.5H13v6h2v-6h2.5l2.5-7.5h2l2.5 7.5H22v6h2z"/>
+    </symbol>
+    <!-- マップピンアイコン -->
+    <symbol id="icon-location" viewBox="0 0 24 24">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+    </symbol>
+    <!-- メールアイコン -->
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+    </symbol>
+    <!-- 教育・指導アイコン -->
+    <symbol id="icon-education" viewBox="0 0 24 24">
+      <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+    </symbol>
+    <!-- 人数・定員アイコン -->
+    <symbol id="icon-people" viewBox="0 0 24 24">
+      <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H17c-.8 0-1.54.37-2.01.99L12 11l-2.99-2.01A2.5 2.5 0 0 0 7 8H5.46c-.8 0-1.54.37-2.01.99L1 15.5V22h2v-6h2.5l2.5-7.5h2l2.5 7.5H13v6h2v-6h2.5l2.5-7.5h2l2.5 7.5H22v6h2z"/>
+    </symbol>
+    <!-- 電話（ヘッダー用）アイコン -->
+    <symbol id="icon-phone-header" viewBox="0 0 24 24">
+      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </symbol>
+    <!-- 電話（ボタン用）アイコン -->
+    <symbol id="icon-phone-button" viewBox="0 0 24 24">
+      <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+    </symbol>
+    <!-- 見学・訪問アイコン -->
+    <symbol id="icon-visit" viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+    </symbol>
+    <!-- お問い合わせアイコン -->
+    <symbol id="icon-contact" viewBox="0 0 24 24">
+      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+    </symbol>
+    <!-- 連絡先アイコン -->
+    <symbol id="icon-contact-info" viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+    </symbol>
+    <!-- 定員・人数制限アイコン -->
+    <symbol id="icon-capacity" viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+    </symbol>
+    <!-- 対象小学校・学区アイコン -->
+    <symbol id="icon-district" viewBox="0 0 24 24">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </symbol>
+    <!-- 休日・休みアイコン -->
+    <symbol id="icon-holiday" viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+    </symbol>
+  </defs>
+</svg>
+<header class="bg-white shadow-sm fixed w-full top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center">
+<a href="#" class="text-2xl font-bold text-primary hover:text-primary/80 transition-colors duration-300">学童クラブメルシー</a>
+</div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-700 hover:text-primary transition-colors flex items-center">
+                        <i class="material-icons">home</i>
+                        メルシーとは？
+                    </a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-toggle text-gray-700 hover:text-primary transition-colors flex items-center">
+                            <i class="material-icons">eco</i>
+                            のびのび育つ
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="events.html">年間行事</a>
+                            <a href="daily-schedule.html">とある1日の流れ</a>
+                        </div>
+                    </div>
+                    <a href="entry.html" class="text-gray-700 hover:text-primary transition-colors flex items-center">
+                        <i class="material-icons">how_to_reg</i>
+                        入会案内
+                    </a>
+                    <a href="contact.html" class="text-gray-700 hover:text-primary transition-colors flex items-center">
+                        <i class="material-icons">mail</i>
+                        お問い合わせ
+                    </a>
+                </nav>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary">
+                        <svg class="icon icon-lg"><use href="#icon-menu"></use></svg><br>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-primary flex items-center">
+                    <svg class="icon icon-sm mr-2"><use href="#icon-family"></use></svg>
+                    メルシーとは？
+                </a>
+                <div class="mobile-dropdown">
+                    <a href="#" class="block px-3 py-2 text-gray-700 hover:text-primary mobile-dropdown-toggle flex items-center">
+                        <svg class="icon icon-sm mr-2"><use href="#icon-run"></use></svg>
+                        のびのび育つ
+                    </a>
+                    <div class="mobile-dropdown-content">
+                        <a href="events.html">年間行事</a>
+                        <a href="daily-schedule.html">とある1日の流れ</a>
+                    </div>
+                </div>
+                <a href="entry.html" class="block px-3 py-2 text-gray-700 hover:text-primary flex items-center">
+                    <svg class="icon icon-sm mr-2"><use href="#icon-education"></use></svg>
+                    入会案内
+                </a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-700 hover:text-primary flex items-center">
+                    <svg class="icon icon-sm mr-2"><use href="#icon-contact"></use></svg>
+                    お問い合わせ
+                </a>
+            </div>
+        </div>
+</header>
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+<!-- 背景画像スライダー -->
+<div class="absolute inset-0">
+  <!-- 画像1 -->
+  <div class="hero-slide active absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('images/hero_bg1.jpg');"></div>
+  <!-- 画像2 -->
+  <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0" style="background-image: url('images/top_img1.png');"></div>
+  <!-- 画像3 -->
+  <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0" style="background-image: url('images/top_img2.png');"></div>
+</div>
+<!-- スライドインジケーター -->
+<div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+  <div class="flex space-x-3">
+    <button class="slide-indicator active w-3 h-3 rounded-full transition-all duration-300" data-slide="0"></button>
+    <button class="slide-indicator w-3 h-3 rounded-full transition-all duration-300" data-slide="1"></button>
+    <button class="slide-indicator w-3 h-3 rounded-full transition-all duration-300" data-slide="2"></button>
+  </div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+<div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20">
+<h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+<span class="text-primary">のびのび育つ場所</span>
+</h1>
+<p class="text-xl text-gray-700 mb-8">
+<span class="text-primary font-bold">2025年7月25日新規開所！</span>
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-primary/90 transition-colors">
+無料見学・お問い合わせ
+</button>
+<button class="bg-secondary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-secondary/90 transition-colors flex items-center justify-center">
+<svg class="icon icon-md icon-white mr-3">
+  <use href="#icon-phone-button"></use>
+</svg>
+今すぐ電話する
+</button>
+</div>
+</div>
+</div>
+</section>
+<section id="about" class="py-20 bg-orange-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div>
+<h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+ありがとうの気持ちを<br>
+大切にする学童クラブ
+</h3>
+<div class="text-lg text-gray-700 leading-relaxed space-y-4">
+<p>
+「merci（ありがとう）」はフランス語で"ありがとう"。
+</p>
+<p>
+大人に見守られながら、子どもたちが「ありがとう」の心を育み、自分らしく成長できる。
+</p>
+<p>
+そんな温かい居場所を目指して、メルシーは誕生しました。
+</p>
+</div>
+</div>
+<div class="relative">
+<img src="https://readdy.ai/api/search-image?query=Children%20sitting%20in%20a%20circle%20with%20teacher%20reading%20a%20book%2C%20warm%20classroom%20environment%20with%20soft%20natural%20lighting%2C%20educational%20toys%20and%20books%20in%20background%2C%20peaceful%20and%20nurturing%20atmosphere%2C%20professional%20photography%2C%20focus%20on%20learning%20and%20care&width=600&height=400&seq=about-img&orientation=landscape" alt="メルシーの様子" class="rounded-xl shadow-lg object-cover object-top w-full h-80">
+</div>
+</div>
+</div>
+</section>
+<section id="features" class="py-16 bg-white">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h3 class="text-3xl font-bold text-gray-900 mb-4">メルシーの魅力</h3>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-user"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">保護者の就労有無に関わらず利用可能</h4>
+<p class="text-gray-600">働いている方も、そうでない方も、どなたでもご利用いただけます。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-home"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">少人数制だからアットホームで安心</h4>
+<p class="text-gray-600">定員20名の少人数制で、一人ひとりにしっかりと目が届きます。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-calendar"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">季節ごとに楽しいイベントを開催</h4>
+<p class="text-gray-600">四季を感じられる様々なイベントで、子どもたちの思い出作りをサポート。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-book"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">宿題サポートで学習習慣が身につく</h4>
+<p class="text-gray-600">宿題の時間を設けて、学習習慣の定着をサポートします。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-education"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">社会性・マナーを育む生活指導</h4>
+<p class="text-gray-600">集団生活の中で、社会性やマナーを自然に身につけられます。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-palette"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">工作やオリジナル制作で創造力を伸ばす</h4>
+<p class="text-gray-600">様々な工作活動を通じて、子どもたちの創造力を育みます。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100 md:col-span-2 lg:col-span-1">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-run"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">遊び・運動を通じて健やかな体づくり</h4>
+<p class="text-gray-600">外遊びや運動を通じて、健康な体と心を育てます。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="info" class="py-20 bg-gradient-to-br from-blue-50 to-indigo-100">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+
+</div>
+
+<!-- 入会案内バナー -->
+<div class="bg-gradient-to-r from-primary to-orange-400 rounded-2xl shadow-lg p-8 text-white text-center mb-12">
+<div class="max-w-4xl mx-auto">
+<h4 class="text-3xl font-bold mb-4">入会案内</h4>
+<p class="text-xl mb-6 opacity-90">
+学童クラブメルシーへの入会についてご案内いたします。<br>
+お子様の健やかな成長をサポートする環境をご提供いたします。
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a href="entry.html" class="bg-white text-primary px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors inline-flex items-center justify-center">
+<svg class="icon icon-lg mr-2">
+  <use href="#icon-education"></use>
+</svg>
+詳細を見る
+</a>
+<a href="contact.html" class="bg-white/20 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+<svg class="icon icon-lg mr-2">
+  <use href="#icon-phone"></use>
+</svg>
+お問い合わせ
+</a>
+</div>
+</div>
+</div>
+
+<!-- 基本情報カード -->
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 text-center">
+<div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-primary to-orange-400 rounded-2xl mx-auto mb-4">
+<svg class="icon icon-xl text-white">
+  <use href="#icon-time"></use>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-gray-900 mb-2">開設時間</h4>
+<p class="text-gray-600 text-sm">平日: 13:00〜19:00<br>土曜: 8:00〜18:00</p>
+</div>
+
+<div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 text-center">
+<div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-primary to-orange-400 rounded-2xl mx-auto mb-4">
+<svg class="icon icon-xl text-white">
+  <use href="#icon-capacity"></use>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-gray-900 mb-2">定員</h4>
+<p class="text-gray-600 text-sm">30名<br><span class="text-sm text-gray-500">（少人数制）</span></p>
+</div>
+
+<div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 text-center">
+<div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-green-500 to-emerald-400 rounded-2xl mx-auto mb-4">
+<svg class="icon icon-xl text-white">
+  <use href="#icon-district"></use>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-gray-900 mb-2">対象</h4>
+<p class="text-gray-600 text-sm">小学1年生〜6年生<br><span class="text-sm text-gray-500">（学区外も可）</span></p>
+</div>
+
+<div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 text-center">
+<div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-purple-500 to-pink-400 rounded-2xl mx-auto mb-4">
+<svg class="icon icon-xl text-white">
+  <use href="#icon-education"></use>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-gray-900 mb-2">特徴</h4>
+<p class="text-gray-600 text-sm">少人数制で<br><span class="text-sm text-gray-500">一人ひとりに目が届く</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">保護者の皆さまへ</h3>
+</div>
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div>
+<div class="text-lg text-gray-700 leading-relaxed mb-8">
+<p>
+メルシーは、子どもたち一人ひとりにしっかり目が届く少人数制。学校帰りや長期休みも安心して預けられます。学区外の小学生も利用できる柔軟な体制で、地域に開かれた学童クラブです。
+</p>
+</div>
+<div class="bg-orange-50 p-6 rounded-xl border-l-4 border-primary">
+<div class="flex items-start space-x-4">
+<img src="https://readdy.ai/api/search-image?query=Smiling%20Japanese%20mother%20portrait%2C%20professional%20headshot%2C%20warm%20and%20friendly%20expression%2C%20natural%20lighting%2C%20clean%20background%2C%20trustworthy%20appearance&width=80&height=80&seq=parent-voice&orientation=squarish" alt="保護者の声" class="w-16 h-16 rounded-full object-cover object-top">
+<div>
+<p class="text-gray-700 mb-2">「少人数制なので、先生方が一人ひとりをしっかり見てくださり、安心して預けることができます。子どもも毎日楽しく通っています。」</p>
+<p class="text-sm text-gray-500">田中美咲さん（小学3年生の母）</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<img src="https://readdy.ai/api/search-image?query=Happy%20children%20and%20caring%20teacher%20in%20bright%20classroom%2C%20warm%20atmosphere%2C%20educational%20activities%2C%20safe%20and%20nurturing%20environment%2C%20professional%20photography%2C%20focus%20on%20care%20and%20learning&width=600&height=400&seq=parents-img&orientation=landscape" alt="保護者の安心" class="rounded-xl shadow-lg object-cover object-top w-full h-80">
+</div>
+</div>
+</div>
+</section>
+<section id="access" class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">アクセス</h3>
+</div>
+<div class="grid lg:grid-cols-2 gap-12">
+<div>
+<div class="bg-white p-8 rounded-xl shadow-md">
+<div class="space-y-6">
+<div class="flex items-start space-x-4">
+<div class="w-6 h-6 flex items-center justify-center text-primary">
+<svg class="icon icon-md icon-primary">
+  <use href="#icon-location"></use>
+</svg>
+</div>
+<div>
+<h4 class="font-semibold text-gray-900 mb-1">住所</h4>
+<p class="text-gray-700">〒689-3553<br>鳥取県西伯郡日吉津村日吉84-1 T&Yビル 2階6号室</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="w-6 h-6 flex items-center justify-center text-primary">
+<svg class="icon icon-md icon-primary">
+  <use href="#icon-contact-info"></use>
+</svg>
+</div>
+<div>
+<h4 class="font-semibold text-gray-900 mb-1">電話番号</h4>
+<p class="text-gray-700">070-2350-7332</p>
+</div>
+</div>
+<div class="flex items-start space-x-4">
+<div class="w-6 h-6 flex items-center justify-center text-primary">
+<svg class="icon icon-md icon-primary">
+  <use href="#icon-mail"></use>
+</svg>
+</div>
+<div>
+<h4 class="font-semibold text-gray-900 mb-1">メールアドレス</h4>
+<p class="text-gray-700">goudouin62@outlook.jp</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="bg-white rounded-xl shadow-md overflow-hidden h-80">
+<iframe 
+  src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d850.2033486952677!2d133.38057408853916!3d35.43023362846477!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3556f63b2297aa9b%3A0xbf91fba56ccf5703!2z44CSNjg5LTM1NTMg6bOl5Y-W55yM6KW_5Lyv6YOh5pel5ZCJ5rSl5p2R5pel5ZCJ5rSl77yY77yU4oiS77yR!5e0!3m2!1sja!2sjp!4v1756834392837!5m2!1sja!2sjp" 
+  width="100%" 
+  height="100%" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-primary text-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h3 class="text-3xl md:text-4xl font-bold mb-6">見学・体験受付中！</h3>
+<p class="text-xl mb-8 opacity-90">
+お気軽にお問い合わせください。<br>
+子どもたちの新しい居場所を、ぜひ一度見学にお越しください。
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary px-8 py-4 !rounded-button font-semibold text-lg hover:bg-gray-50 transition-colors whitespace-nowrap">
+無料見学を申し込む
+</button>
+<button class="bg-secondary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-secondary/90 transition-colors whitespace-nowrap flex items-center justify-center">
+<svg class="icon icon-md icon-white mr-3">
+  <use href="#icon-phone-button"></use>
+</svg>
+今すぐ電話する（070-2350-7332）
+</button>
+</div>
+</div>
+</section>
+<footer class="bg-gray-900 text-white py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h4 class="text-2xl font-bold text-primary mb-4">学童クラブメルシー</h4>
+<p class="text-gray-300 mb-4">子どもが安心して、のびのび育つ場所</p>
+<div class="text-sm text-gray-400">
+<p>〒689-3553</p>
+<p>鳥取県西伯郡日吉津村日吉84-1</p>
+<p>T&Yビル 2階6号室</p>
+</div>
+</div>
+<div>
+<h5 class="font-semibold mb-4">サイトマップ</h5>
+<ul class="space-y-2 text-sm text-gray-300">
+<li><a href="#about" class="hover:text-primary transition-colors">メルシーとは</a></li>
+<li><a href="#features" class="hover:text-primary transition-colors">特徴</a></li>
+<li><a href="#info" class="hover:text-primary transition-colors">利用案内</a></li>
+<li><a href="#access" class="hover:text-primary transition-colors">アクセス</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-semibold mb-4">お問い合わせ</h5>
+<div class="space-y-2 text-sm text-gray-300">
+<div class="flex items-center space-x-2">
+<div class="w-4 h-4 flex items-center justify-center">
+<svg class="icon icon-sm">
+  <use href="#icon-phone-header"></use>
+</svg>
+</div>
+<span>070-2350-7332</span>
+</div>
+<div class="flex items-center space-x-2">
+<div class="w-4 h-4 flex items-center justify-center">
+<svg class="icon icon-sm">
+  <use href="#icon-mail"></use>
+</svg>
+</div>
+<span>goudouin62@outlook.jp</span>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+<p>&copy; 2025 学童クラブ メルシー. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script id="mobile-menu">
+document.addEventListener('DOMContentLoaded', function() {
+const menuButton = document.querySelector('button.md\\:hidden');
+const nav = document.querySelector('nav.hidden');
+if (menuButton && nav) {
+menuButton.addEventListener('click', function() {
+nav.classList.toggle('hidden');
+nav.classList.toggle('flex');
+nav.classList.toggle('flex-col');
+nav.classList.toggle('absolute');
+nav.classList.toggle('top-16');
+nav.classList.toggle('left-0');
+nav.classList.toggle('right-0');
+nav.classList.toggle('bg-white');
+nav.classList.toggle('shadow-lg');
+nav.classList.toggle('p-4');
+nav.classList.toggle('space-y-4');
+});
+}
+});
+</script>
+<script id="smooth-scroll">
+document.addEventListener('DOMContentLoaded', function() {
+const links = document.querySelectorAll('a[href^="#"]');
+links.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const targetId = this.getAttribute('href');
+const targetElement = document.querySelector(targetId);
+if (targetElement) {
+const headerHeight = 64;
+const targetPosition = targetElement.offsetTop - headerHeight;
+window.scrollTo({
+top: targetPosition,
+behavior: 'smooth'
+});
+}
+});
+});
+});
+</script>
+<script id="hero-slider">
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.hero-slide');
+    const indicators = document.querySelectorAll('.slide-indicator');
+    let currentSlide = 0;
+    let slideInterval;
+    
+    function showSlide(index) {
+        // スライドの切り替え
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+        });
+        
+        // インジケーターの更新
+        indicators.forEach((indicator, i) => {
+            indicator.classList.toggle('active', i === index);
+        });
+        
+        currentSlide = index;
+    }
+    
+    function nextSlide() {
+        const nextIndex = (currentSlide + 1) % slides.length;
+        showSlide(nextIndex);
+    }
+    
+    function startSlideShow() {
+        slideInterval = setInterval(nextSlide, 5000);
+    }
+    
+    function stopSlideShow() {
+        clearInterval(slideInterval);
+    }
+    
+    // インジケーターのクリックイベント
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', function() {
+            stopSlideShow();
+            showSlide(index);
+            startSlideShow();
+        });
+    });
+    
+    // スライドショーを開始
+    startSlideShow();
+    
+    // マウスホバーでスライドショーを一時停止
+    const heroSection = document.querySelector('section');
+    heroSection.addEventListener('mouseenter', stopSlideShow);
+    heroSection.addEventListener('mouseleave', startSlideShow);
+    
+    // ヘッダーロゴのクリックイベント（ページトップにスクロール）
+    const headerLogo = document.querySelector('header a[href="#"]');
+    if (headerLogo) {
+        headerLogo.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+    
+    // モバイルメニューのトグル
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+    
+    // モバイルプルダウンメニューのトグル
+    const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+    mobileDropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            const dropdown = this.closest('.mobile-dropdown');
+            dropdown.classList.toggle('active');
+        });
+    });
+});
+</script>
+</body>
+</html>

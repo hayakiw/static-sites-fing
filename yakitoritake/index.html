@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>焼き鳥たけ - 本格炭火焼き鳥</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            margin-right: 10px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #e74c3c;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #e74c3c;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.7s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        .cta-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.2s;
+            margin-left: -40px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .scroll-down span {
+            margin-bottom: 10px;
+        }
+
+        .scroll-down .arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+            animation: arrowBounce 2s infinite;
+        }
+
+        @keyframes arrowBounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: rotate(45deg) translateY(0);
+            }
+            40% {
+                transform: rotate(45deg) translateY(10px);
+            }
+            60% {
+                transform: rotate(45deg) translateY(5px);
+            }
+        }
+
+        /* 特徴セクション */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: #e74c3c;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .feature-content {
+            padding: 30px;
+        }
+
+        /* メニューセクション */
+        .menu-section {
+            background-color: #222;
+            color: white;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: #e74c3c;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #e74c3c;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .tab-btn.active::after {
+            width: 80%;
+        }
+
+        .menu-category {
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            width: 100%;
+            padding: 0 10px;
+            position: relative;
+            margin-bottom: 130px;
+        }
+
+        .menu-category.active {
+            display: grid;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-items {
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        .menu-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .menu-item.show {
+            display: block;
+        }
+
+        .menu-list {
+            margin-top: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            width: 100%;
+            grid-column: 1 / -1;
+        }
+
+        .menu-list.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-list h4 {
+            color: #e74c3c;
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .menu-list-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .menu-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .menu-list-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .menu-list-item:last-child {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-list-item-name {
+            font-size: 16px;
+            color: white;
+        }
+
+        .menu-list-item-price {
+            font-size: 16px;
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .menu-notice {
+            color: #e74c3c;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
+            margin: 0 0 20px 0;
+            padding: 0;
+        }
+
+        @media (max-width: 1200px) {
+            .menu-category {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-category {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-list-items {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .menu-tabs {
+                padding: 0 10px;
+                gap: 8px;
+            }
+
+            .tab-btn {
+                font-size: 14px;
+                padding: 8px 15px;
+                background-color: rgba(255, 255, 255, 0.1);
+                border-radius: 20px;
+            }
+
+            .tab-btn.active {
+                background-color: rgba(231, 76, 60, 0.2);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .mobile-menu-btn div {
+                width: 25px;
+                height: 3px;
+                background-color: white;
+                margin: 5px 0;
+                transition: all 0.3s ease;
+            }
+
+            .mobile-menu-btn.active div:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .mobile-menu-btn.active div:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu-btn.active div:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 70%;
+                background-color: rgba(0, 0, 0, 0.95);
+                padding: 20px;
+                clip-path: circle(0% at 90% 10%);
+                transition: all 0.5s ease-out;
+                border-radius: 10px;
+            }
+
+            nav.active {
+                clip-path: circle(150% at 90% 10%);
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            nav ul li a {
+                display: inline-block;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-category {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+            
+            .map-info h2 {
+                font-size: 18px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .map-container {
+                padding-bottom: 75%;
+            }
+        }
+
+        .reservation {
+            padding: 60px 0;
+        }
+
+        .line-contact {
+            padding: 40px 20px;
+        }
+
+        .line-contact i {
+            font-size: 60px;
+        }
+
+        .line-contact h3 {
+            font-size: 24px;
+        }
+
+        .line-contact p {
+            font-size: 16px;
+        }
+
+        .line-button {
+            padding: 15px 30px;
+            font-size: 16px;
+        }
+
+        .load-more-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 30px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -110px;
+            width: auto;
+            min-width: 200px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .load-more-btn:hover {
+            background-color: #c0392b;
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .load-more-btn.hidden {
+            display: none;
+        }
+
+        .close-btn {
+            display: none;
+            margin: 30px auto;
+            padding: 12px 30px;
+            background-color: #666;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -110px;
+            width: auto;
+            min-width: 200px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .close-btn:hover {
+            background-color: #444;
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-btn.show {
+            display: block;
+        }
+
+        .menu-img {
+            height: 140px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .menu-info {
+            padding: 10px;
+            color: white;
+        }
+
+        .menu-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .menu-price {
+            font-size: 14px;
+            color: #e74c3c;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ギャラリーセクション */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: white;
+            font-size: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover i {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* 予約セクション */
+        .reservation {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('images/S__6684716_0.jpg') center/cover no-repeat;
+            color: white;
+            padding: 100px 0;
+        }
+
+        .line-contact {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 60px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .line-contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 185, 0, 0.1), rgba(0, 185, 0, 0.05));
+            z-index: 1;
+        }
+
+        .line-contact-content {
+            color: white;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .line-contact i {
+            font-size: 80px;
+            color: #00B900;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 20px rgba(0, 185, 0, 0.3);
+        }
+
+        .line-contact:hover i {
+            transform: scale(1.1) rotate(5deg);
+            text-shadow: 0 0 30px rgba(0, 185, 0, 0.5);
+        }
+
+        .line-contact h3 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .line-contact p {
+            margin-bottom: 40px;
+            line-height: 1.8;
+            text-align: center;
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .line-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #00B900;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0, 185, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .line-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+            z-index: 1;
+        }
+
+        .line-button i {
+            font-size: 28px;
+            margin-right: 15px;
+            color: white;
+            position: relative;
+            z-index: 2;
+            top: 15px;
+        }
+
+        .line-button span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .line-button:hover {
+            background-color: #00A800;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 185, 0, 0.4);
+        }
+
+        /* お問い合わせセクション */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .contact-item {
+            text-align: left;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            color: #e74c3c;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .contact-item p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .contact-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .map {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #eee;
+            margin: 0;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .access-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .access-container {
+                flex-direction: column;
+            }
+
+            .contact-info {
+                max-width: 100%;
+            }
+
+            .map {
+                max-width: 100%;
+            }
+        }
+
+        .map-info {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .map-info h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .map-info p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .map-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .map-link:hover {
+            color: #c0392b;
+            text-decoration: underline;
+        }
+
+        /* フッター */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: #e74c3c;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-col p {
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background-color: #e74c3c;
+            transform: translateY(-5px);
+        }
+
+        .social-links i {
+            font-size: 20px;
+        }
+
+        .footer-menu {
+            list-style: none;
+        }
+
+        .footer-menu li {
+            margin-bottom: 10px;
+        }
+
+        .footer-menu li a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-menu li a:hover {
+            color: #e74c3c;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .phone-contact {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.1), rgba(231, 76, 60, 0.05));
+            z-index: 1;
+        }
+
+        .phone-contact i {
+            font-size: 60px;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 20px rgba(231, 76, 60, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .phone-contact:hover i {
+            transform: scale(1.1) rotate(5deg);
+            text-shadow: 0 0 30px rgba(231, 76, 60, 0.5);
+        }
+
+        .phone-contact h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .phone-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 20px 0;
+            color: #e74c3c;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.2);
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .phone-number:hover {
+            color: #c0392b;
+            transform: scale(1.05);
+            text-shadow: 0 0 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .phone-note {
+            font-size: 16px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .web-contact {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .web-contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(241, 196, 15, 0.18), rgba(241, 196, 15, 0.07));
+            z-index: 1;
+        }
+
+        .web-contact i {
+            font-size: 80px;
+            color: #f1c40f;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 20px rgba(241, 196, 15, 0.35);
+            position: relative;
+            z-index: 2;
+        }
+
+        .web-contact:hover i {
+            transform: scale(1.1) rotate(5deg);
+            text-shadow: 0 0 30px rgba(241, 196, 15, 0.55);
+        }
+
+        .web-contact h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .web-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1c40f;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.35);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .web-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+            z-index: 1;
+        }
+
+        .web-button i {
+            font-size: 28px;
+            margin-right: 15px;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .web-button:hover {
+            background-color: #d4ac0d;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(211, 170, 13, 0.45);
+        }
+
+        .web-contact p {
+            margin-top: 25px;
+            font-size: 18px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .web-contact {
+                padding: 30px 20px;
+            }
+
+            .web-contact h3 {
+                font-size: 24px;
+            }
+
+            .web-button {
+                font-size: 15px;
+                padding: 15px 25px;
+            }
+
+            .phone-contact {
+                padding: 30px 20px;
+            }
+
+            .phone-contact h3 {
+                font-size: 24px;
+            }
+
+            .phone-number {
+                font-size: 28px;
+            }
+
+            .line-button {
+                font-size: 15px;
+            }
+
+            .line-contact h3 {
+                font-size: 28px;
+            }
+        }
+
+        .yakitori-notice-wrapper {
+            color: #e74c3c;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 500;
+            margin: 0 0 20px 0;
+            padding: 20px;
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            width: 100%;
+            grid-column: 1 / -1;
+            margin-top: 5px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .sous-vide {
+            color: #e74c3c !important;
+        }
+
+        .menu-info .sous-vide {
+            color: #e74c3c !important;
+        }
+
+        .sous-vide + .menu-price {
+            color: white !important;
+        }
+
+        .menu-info-text {
+            text-align: center;
+            color: white;
+            font-size: 14px;
+            margin: 20px 0 30px 0;
+            line-height: 1.6;
+        }
+
+        #dishes .menu-list {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        #dishes .menu-list.show {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        #dishes .menu-list:not(.show) {
+            display: none !important;
+            opacity: 0 !important;
+            transform: translateY(20px) !important;
+        }
+
+        #party .menu-list:not(.show) {
+            display: none !important;
+            opacity: 0 !important;
+            transform: translateY(20px) !important;
+        }
+
+        #party .menu-list {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            margin-top: 40px !important;
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            border-radius: 10px !important;
+            padding: 20px !important;
+        }
+
+        #party .menu-list.show {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        #party .menu-list-items {
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .menu-category#party .menu-list-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 10px 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            visibility: visible !important;
+        }
+
+        #takeout .menu-list {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            margin-top: 40px !important;
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            border-radius: 10px !important;
+            padding: 20px !important;
+        }
+
+        #takeout .menu-list.show {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        #takeout .menu-list-items {
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        #takeout .menu-list-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 10px 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .menu-category#takeout .menu-list {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            visibility: visible !important;
+        }
+
+        .menu-category#takeout .menu-list.show {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            visibility: visible !important;
+        }
+
+        .menu-category#takeout .menu-list-items {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .menu-category#takeout .menu-list-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 10px 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            visibility: visible !important;
+        }
+
+        .menu-category.active#party .menu-list {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            visibility: visible !important;
+        }
+
+        .menu-category.active#party .menu-list.show {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            visibility: visible !important;
+        }
+
+        .menu-category.active#party .menu-list-items {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .menu-category.active#party .menu-list-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 10px 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            visibility: visible !important;
+        }
+
+        .menu-category.active#takeout .menu-list {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            visibility: visible !important;
+        }
+
+        .menu-category.active#takeout .menu-list.show {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            visibility: visible !important;
+        }
+
+        .menu-category.active#takeout .menu-list-items {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .menu-category.active#takeout .menu-list-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 10px 0 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            visibility: visible !important;
+        }
+
+        .plan-details {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .plan-details.show {
+            display: block;
+        }
+
+        .plan-toggle {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-toggle:hover {
+            opacity: 0.8;
+        }
+
+        .plan-toggle::after {
+            content: '▼';
+            margin-left: 10px;
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .plan-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        /* プランタイトルの表示制御 */
+        .plan-title {
+            display: none !important;
+        }
+
+        /* プランセクションの金額左揃え */
+        #party .menu-list-item {
+            justify-content: flex-start !important;
+            gap: 20px !important;
+        }
+        
+        #party .menu-list-item-name {
+            flex: 1 !important;
+            min-width: 0 !important;
+        }
+        
+        #party .menu-list-item-price {
+            text-align: left !important;
+            min-width: 200px !important;
+            flex-shrink: 0 !important;
+        }
+        
+        /* スマホ表示でも¥マークを整列 */
+        @media (max-width: 768px) {
+            #party .menu-list-item {
+                justify-content: flex-start !important;
+                gap: 15px !important;
+            }
+            
+            #party .menu-list-item-name {
+                flex: 1 !important;
+                min-width: 0 !important;
+            }
+            
+            #party .menu-list-item-price {
+                min-width: 80px !important;
+                flex-shrink: 0 !important;
+                text-align: left !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="#home" class="logo">
+                    <img src="images/S__6684723.jpg" alt="焼き鳥たけ">
+                </a>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <nav id="nav">
+                    <ul>
+                        <li><a href="#home">ホーム</a></li>
+                        <li><a href="#about">こだわり</a></li>
+                        <li><a href="#menu">メニュー</a></li>
+                        <li><a href="#contact">アクセス</a></li>
+                        <li><a href="#reservation">ご予約</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="movie/top_back5.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>本格炭火焼き鳥の店</h1>
+            <p>地元鳥取県の大山どりと伝統的な技法で作る絶品焼き鳥をご堪能ください</p>
+            <a href="#reservation" class="cta-button">ご予約はこちら</a>
+        </div>
+        <div class="scroll-down">
+            <span>スクロール</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- 特徴セクション -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>こだわり</h2>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-img" style="background-image: url('images/S__6684710_0.jpg');"></div>
+                    <div class="feature-content">
+                        <h3>厳選された国産鶏</h3>
+                        <p>地元鳥取県の大山どりを中心に、安全で鮮度の良い旨味たっぷりの鶏肉だけを厳選しています。</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-img" style="background-image: url('images/S__6684706.jpg');"></div>
+                    <div class="feature-content">
+                        <h3>最高級の炭「紀州備長炭」</h3>
+                        <p>紀州備長炭を使用した伝統的な炭火焼きにこだわり。香ばしさと旨味を最大限に引き出す職人技をご堪能ください。</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-img" style="background-image: url('images/S__6684700_0.jpg');"></div>
+                    <div class="feature-content">
+                        <h3>落ち着いた雰囲気の店内</h3>
+                        <p>カウンター席とテーブル席を完備。ゆったりとした空間で、お仕事帰りの一杯や特別な日のお食事をお楽しみいただけます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- メニューセクション -->
+    <section class="section menu-section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>メニュー</h2>
+            </div>
+            <p class="menu-info-text">当店は最高級の炭 「紀州備長炭」使用店です。<br>【燃料代+お通し代】として お一人様別途300円を頂戴いたします。</p>
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-tab="yakitori">焼き鳥・焼き野菜等</button>
+                <button class="tab-btn" data-tab="dishes">一品料理・ご飯もの等</button>
+                <button class="tab-btn" data-tab="drinks">お飲物</button>
+                <button class="tab-btn" data-tab="party">宴会・女子会プラン</button>
+                <button class="tab-btn" data-tab="takeout">テイクアウト</button>
+            </div>
+            <div class="menu-items">
+                <!-- 焼き鳥・焼き野菜等メニュー -->
+                <div class="menu-category active" id="yakitori">
+                    <div class="menu-list show">
+                        <h4>焼き鳥</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ウィンナー</span>
+                                <span class="menu-list-item-price">¥250</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">かわ〈塩・たれ〉</span>
+                                <span class="menu-list-item-price">¥250</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ふりそで〈肩肉〉</span>
+                                <span class="menu-list-item-price">¥260</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">はさみ〈ねぎま〉</span>
+                                <span class="menu-list-item-price">¥260</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">うずら</span>
+                                <span class="menu-list-item-price">¥260</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ずり</span>
+                                <span class="menu-list-item-price">¥260</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">はつ</span>
+                                <span class="menu-list-item-price">¥260</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name sous-vide">やげんなんこつ</span>
+                                <span class="menu-list-item-price">¥270</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name sous-vide">大山ミルクレバー〈塩・たれ〉</span>
+                                <span class="menu-list-item-price">¥270</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name sous-vide">はつもと〈数量限定1串に約10羽分〉</span>
+                                <span class="menu-list-item-price">¥270</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">もも</span>
+                                <span class="menu-list-item-price">¥270</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">手羽先</span>
+                                <span class="menu-list-item-price">¥270</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">ねっく〈セセリ〉</span>
+                                <span class="menu-list-item-price">¥270</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">つくね</span>
+                                <span class="menu-list-item-price">¥270</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">鶏チーズ</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">鶏ネギ塩</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">鶏ガーリック</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">明太マヨ</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">柚子胡椒</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">てばにんにく〈ガーリック醤油〉</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">テリマヨ</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">しそ巻き</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">つくねチーズ</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name">テリマヨつくね</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                            <div class="menu-list-item" style="display: none;">
+                                <span class="menu-list-item-name sous-vide">豚バラ</span>
+                                <span class="menu-list-item-price">¥280</span>
+                            </div>
+                        </div>
+                        <p style="color: #e74c3c; font-size: 14px; margin-top: 15px; text-align: center; font-weight: 500;">※ 赤字は真空低温調理済み<br>※ 焼き鳥は一人前2本となります。<br>※ 価格表記は1本の価格となっております。</p>
+                    </div>
+                    <div class="menu-list">
+                        <h4>焼き野菜</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">たまねぎ</span>
+                                <span class="menu-list-item-price">¥230</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">しいたけ</span>
+                                <span class="menu-list-item-price">¥230</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">なす</span>
+                                <span class="menu-list-item-price">¥230</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ぎんなん（期間限定※無くなり次第終了）</span>
+                                <span class="menu-list-item-price">¥230</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">エリンギ</span>
+                                <span class="menu-list-item-price">¥240</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">なすチーズ</span>
+                                <span class="menu-list-item-price">¥240</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">なす味噌</span>
+                                <span class="menu-list-item-price">¥240</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ししとう</span>
+                                <span class="menu-list-item-price">¥240</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>トッピング</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ネギ塩</span>
+                                <span class="menu-list-item-price">¥100</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">チーズ</span>
+                                <span class="menu-list-item-price">¥100</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">マヨネーズ増</span>
+                                <span class="menu-list-item-price">¥100</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">カットレモン</span>
+                                <span class="menu-list-item-price">¥100</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">わさび</span>
+                                <span class="menu-list-item-price">¥100</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ケチャップ</span>
+                                <span class="menu-list-item-price">¥100</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">梅干し</span>
+                                <span class="menu-list-item-price">¥100</span>
+                            </div>
+                        </div>
+                        <p style="color: #e74c3c; font-size: 14px; margin-top: 15px; text-align: center; font-weight: 500;">※ 全種類の串メニューにトッピング可能です。</p>
+                    </div>
+                    <button class="load-more-btn" data-category="yakitori">もっと見る</button>
+                    <button class="close-btn" data-category="yakitori">閉じる</button>
+                </div>
+
+                <!-- 一品料理・ご飯もの等メニュー -->
+                <div class="menu-category" id="dishes">
+                    <div class="menu-list show">
+                        <h4>一品料理</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">塩キャベツ</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">枝豆</span>
+                                <span class="menu-list-item-price">¥480</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">たたききゅうり</span>
+                                <span class="menu-list-item-price">¥480</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">味噌きゅうり</span>
+                                <span class="menu-list-item-price">¥480</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">漬け盛り</span>
+                                <span class="menu-list-item-price">¥480</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">皮ポン酢</span>
+                                <span class="menu-list-item-price">¥500</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">チャンジャ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">梅軟骨</span>
+                                <span class="menu-list-item-price">¥500</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">無限ピーマン</span>
+                                <span class="menu-list-item-price">¥680</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">特製ポテトサラダ</span>
+                                <span class="menu-list-item-price">¥800</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-list">
+                        <h4>揚げ物</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">厚あげ</span>
+                                <span class="menu-list-item-price">¥500</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">デカポテト</span>
+                                <span class="menu-list-item-price">¥500</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">あげつくねギョウザ</span>
+                                <span class="menu-list-item-price">¥500</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">手羽先あげ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ワッフルポテト</span>
+                                <span class="menu-list-item-price">¥600</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-list">
+                        <h4>真空低温調理</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name sous-vide">炙り白レバー</span>
+                                <span class="menu-list-item-price">¥790</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name sous-vide">炙らない白レバー</span>
+                                <span class="menu-list-item-price">¥790</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name sous-vide">炙りはつさし</span>
+                                <span class="menu-list-item-price">¥790</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-list">
+                        <h4>ご飯もの</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">焼きおにぎり</span>
+                                <span class="menu-list-item-price">¥400</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">焼きおにチーズ</span>
+                                <span class="menu-list-item-price">¥500</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">焼きおに味噌</span>
+                                <span class="menu-list-item-price">¥500</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">鶏スープ茶漬け</span>
+                                <span class="menu-list-item-price">¥700</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-list">
+                        <h4>丼ぶり</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">卵かけご飯</span>
+                                <span class="menu-list-item-price">¥600</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">やきとり丼</span>
+                                <span class="menu-list-item-price">¥950</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">鶏そぼろ丼</span>
+                                <span class="menu-list-item-price">¥950</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">豚バラ丼</span>
+                                <span class="menu-list-item-price">¥1,000</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">テリマヨ丼</span>
+                                <span class="menu-list-item-price">¥980</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-list">
+                        <h4>スープ</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">鶏スープ</span>
+                                <span class="menu-list-item-price">¥350</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">鶏卵スープ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">つくねスープ</span>
+                                <span class="menu-list-item-price">¥650</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">おこげスープ</span>
+                                <span class="menu-list-item-price">¥700</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-list">
+                        <h4>デザート</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">バニラアイス</span>
+                                <span class="menu-list-item-price">¥300</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">黒蜜きなこアイス</span>
+                                <span class="menu-list-item-price">¥350</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="load-more-btn" data-category="dishes">もっと見る</button>
+                    <button class="close-btn" data-category="dishes">閉じる</button>
+                </div>
+
+                <!-- ドリンクメニュー -->
+                <div class="menu-category" id="drinks">
+                    <div class="yakitori-notice-wrapper">※ 当店はワンドリンク制になっております。<br>ファーストドリンクはメニューからお選びください。</div>
+                    <div class="menu-list show">
+                        <h4>生ビール</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">キリン一番搾り(中)</span>
+                                <span class="menu-list-item-price">¥660</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>ハイボール</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">富士シングルグレーン</span>
+                                <span class="menu-list-item-price">¥880</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">富士シングルモルト</span>
+                                <span class="menu-list-item-price">¥880</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">陸ハイボール</span>
+                                <span class="menu-list-item-price">¥660</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ハイボール</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">カルピス</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ジンジャー</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ゆずみつ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">レモン</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">リンゴ酢</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">グレープフルーツ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">★ハイボール濃いめ</span>
+                                <span class="menu-list-item-price">+¥100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>サワー</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">氷結無糖レモン</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ドライ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">カルピス</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">レモン</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ゆずみつ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">グレープフルーツ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">リンゴ酢</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ジンジャー</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>ワイン</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">赤ワイン</span>
+                                <span class="menu-list-item-price">¥510</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">白ワイン</span>
+                                <span class="menu-list-item-price">¥510</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ワイン(ソーダ)</span>
+                                <span class="menu-list-item-price">¥510</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>焼酎 <span style="font-size: 0.8em; color: #ccc;">ロック・水・湯・ソーダ</span></h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">黒霧島(芋)</span>
+                                <span class="menu-list-item-price">¥510</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">いいちこ(麦)</span>
+                                <span class="menu-list-item-price">¥510</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>梅酒 <span style="font-size: 0.8em; color: #ccc;">ロック・水・湯・ソーダ</span></h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">まっこい梅酒</span>
+                                <span class="menu-list-item-price">¥510</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>日本酒</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">稲田姫純米吟醸</span>
+                                <span class="menu-list-item-price">¥700</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>カクテル <span style="font-size: 0.8em; color: #ccc;">ソーダ・オレンジ・ウーロン茶</span></h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ピーチ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">カシス</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>追加メニュー</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">★梅干し</span>
+                                <span class="menu-list-item-price">+¥100</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">★カットレモン</span>
+                                <span class="menu-list-item-price">+¥100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>ノンアルコールビール</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">キリン グリーンズフリー</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>ノンアルコールカクテル</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ノンカシスオレンジ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ノンカシスソーダ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ノンカシスウーロン</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ゆずみつソーダ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">カルピスソーダ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">リンゴ酢ソーダ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">グレープフルーツソーダ</span>
+                                <span class="menu-list-item-price">¥550</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-list">
+                        <h4>ソフトドリンク</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ウーロン茶</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">カルピス</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ジンジャーエール</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">オレンジ</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">コーラ</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ゆずみつ</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">ミネラルウォーター</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">炭酸水</span>
+                                <span class="menu-list-item-price">¥380</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="load-more-btn" data-category="drinks">もっと見る</button>
+                    <button class="close-btn" data-category="drinks">閉じる</button>
+                </div>
+
+                <!-- 宴会・女子会プランメニュー -->
+                <div class="menu-category" id="party">
+                    <div class="menu-list show">
+                        <h4 class="plan-title" id="party-plan-title" style="display: none;">プラン</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item plan-toggle" data-plan="party1">
+                                <span class="menu-list-item-name">宴会プラン生ビール有り</span>
+                                <span class="menu-list-item-price">¥6,600</span>
+                            </div>
+                            <div class="plan-details" id="party1-details">
+                                <p style="margin: 0 0 10px 0; color: #e74c3c; font-weight: bold;">【宴会プラン生ビール有り】</p>
+                                <p style="margin: 0 0 8px 0;">・串8本</p>
+                                <p style="margin: 0 0 8px 0;">・1品料理4品</p>
+                                <p style="margin: 0 0 8px 0;">・飲み放題 120分（生ビール有）</p>
+                                <p style="margin: 0 0 8px 0;">・4名様〜（人数相談可）</p>
+                            </div>
+                            <div class="menu-list-item plan-toggle" data-plan="party2">
+                                <span class="menu-list-item-name">宴会プラン生ビール無し</span>
+                                <span class="menu-list-item-price">¥5,500</span>
+                            </div>
+                            <div class="plan-details" id="party2-details">
+                                <p style="margin: 0 0 10px 0; color: #e74c3c; font-weight: bold;">【宴会プラン生ビール無し】</p>
+                                <p style="margin: 0 0 8px 0;">・串7本</p>
+                                <p style="margin: 0 0 8px 0;">・1品料理3品</p>
+                                <p style="margin: 0 0 8px 0;">・飲み放題 90分（生ビール無）</p>
+                                <p style="margin: 0 0 8px 0;">・4名様〜（人数相談可）</p>
+                            </div>
+                            <div class="menu-list-item plan-toggle" data-plan="party3">
+                                <span class="menu-list-item-name">女子会プラン</span>
+                                <span class="menu-list-item-price">¥4,500</span>
+                            </div>
+                            <div class="plan-details" id="party3-details">
+                                <p style="margin: 0 0 10px 0; color: #e74c3c; font-weight: bold;">【女子会プラン】</p>
+                                <p style="margin: 0 0 8px 0;">・串5本</p>
+                                <p style="margin: 0 0 8px 0;">・1品料理3品</p>
+                                <p style="margin: 0 0 8px 0;">・デザート</p>
+                                <p style="margin: 0 0 8px 0;">・飲み放題 90分</p>
+                                <p style="margin: 0 0 8px 0;">・3名様〜</p>
+                                <p style="margin: 0; font-size: 12px; color: #ccc;">※会計時、Instagramフォロー&ストーリーメンションでおひとり様当たり<span style="font-size: 16px; font-weight: bold; color: #e74c3c;">¥500 OFF</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- テイクアウトメニュー -->
+                <div class="menu-category" id="takeout">
+                    <div class="menu-list show">
+                        <h4>テイクアウトメニュー</h4>
+                        <div class="menu-list-items">
+                            <div class="menu-list-item" style="border-bottom: none;">
+                                <span class="menu-list-item-name" style="color: #e74c3c; font-weight: bold;">【串物おまかせセット】</span>
+                                <span class="menu-list-item-price"></span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">10本（5種×2本）</span>
+                                <span class="menu-list-item-price">¥2,200</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">20本（10種×2本）</span>
+                                <span class="menu-list-item-price">¥4,400</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">30本（10種×3本）</span>
+                                <span class="menu-list-item-price">¥6,600</span>
+                            </div>
+                            <div class="menu-list-item">
+                                <span class="menu-list-item-name">40本（10種×4本）</span>
+                                <span class="menu-list-item-price">¥8,800</span>
+                            </div>
+                            <div class="menu-list-item" style="border-bottom: none;">
+                                <span class="menu-list-item-name" style="color: #e74c3c; font-weight: bold;">ご予算に合わせた特製オードブルも承ります！</span>
+                                <span class="menu-list-item-price"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- お問い合わせセクション -->
+     <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>アクセス</h2>
+            </div>
+            <div class="access-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-store"></i>
+                        <p>焼き鳥たけ</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>〒683-0804<br>鳥取県米子市米原8丁目13-23</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <p><a href="tel:0859-22-9501" style="color: inherit; text-decoration: none;">0859-22-9501</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="far fa-clock"></i>
+                        <div class="contact-item-content">
+                            <p>
+                                <span class="business-time">平日：18:00〜23:00</span></br>
+                                <span class="business-time">土：17:00〜23:00</span></br>
+                                <span class="business-time">日祝：17:00〜22:00</span></br>
+                                <span class="business-time">定休日：月曜（不定休）</span></br>
+                                <span class="business-note">※Instagramの営業カレンダーをご覧ください。</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3250.18652685067!2d133.32852247571918!3d35.45017634263194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3556f7826b640869%3A0x937de6e0293ccb5e!2z54S844GN6bOl44Gf44GR!5e0!3m2!1sja!2sjp!4v1743229864411!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 予約セクション -->
+    <section class="section reservation" id="reservation" style="background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('images/S__6684716_0.jpg');">
+        <div class="container">
+            <div class="section-title">
+                <h2>ご予約・お問い合わせ</h2>
+            </div>
+            <p style="text-align: center; color: white; margin-bottom: 40px; font-size: 16px; line-height: 1.8; max-width: 800px; margin-left: auto; margin-right: auto;">
+                ※前日および当日のキャンセルにつきましては、<br>
+                キャンセル料としてご予約内容の<span style="color: #e74c3c; font-weight: bold;">50％〜100％</span>を申し受ける場合がございます。<br>
+                何卒ご理解・ご了承のほどよろしくお願いいたします。
+            </p>
+            <div class="web-contact">
+                <h3>Webで席の予約</h3>
+                <a href="https://yoyaku.toreta.in/yakitoritak/#/" target="_blank" rel="noopener" class="web-button">
+                    予約する
+                </a>
+                <p>簡単にネットで席予約ができます。</p>
+            </div>
+            <div class="phone-contact">
+                <i class="fas fa-phone-alt"></i>
+                <h3>お電話でのご予約・お問い合わせ</h3>
+                <a href="tel:0859-22-9501" class="phone-number">0859-22-9501</a>
+                <p class="phone-note">※営業中、混雑時は電話に出られない場合がございます。</p>
+            </div>
+            <div class="line-contact">
+                <div class="line-contact-content">
+                    <i class="fab fa-line"></i>
+                    <h3>公式LINEでご予約・お問い合わせ</h3>
+                    <p>ご予約やお問い合わせは</br>公式LINEアカウントからお気軽にどうぞ。</br></br>※営業中は返信できない場合がございます。</p>
+                    <a href="https://line.me/R/ti/p/@yakitoritake" target="_blank" class="line-button">
+                        <i class="fab fa-line"></i>
+                        公式LINEを追加
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>焼き鳥たけ</h3>
+                    <p>地元鳥取県の大山どりと伝統的な技法で作る本格炭火焼き鳥の店。居心地の良い空間で美味しい焼き鳥とお酒をお楽しみください。</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/yakitoritake2473/?hl=ja" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://line.me/R/ti/p/@yakitoritake" target="_blank">
+                            <i class="fab fa-line"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>営業時間</h3>
+                    <p>【平日】18:00〜23:00</p>
+                    <p>【土】17:00〜23:00</p>
+                    <p>【日祝】17:00〜22:00</p>
+                    <p>【定休日】月曜（不定休）</p>
+                    <p>※Instagramの営業カレンダーをご覧ください。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const menuCategories = document.querySelectorAll('.menu-category');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const nav = document.getElementById('nav');
+            const loadMoreButtons = document.querySelectorAll('.load-more-btn');
+            const closeButtons = document.querySelectorAll('.close-btn');
+
+            // 初期状態でプランタイトルを非表示にする
+            const partyPlanTitle = document.getElementById('party-plan-title');
+            if (partyPlanTitle) {
+                partyPlanTitle.style.display = 'none';
+            }
+
+            // タブ切り替えの処理
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelector('.tab-btn.active').classList.remove('active');
+                    document.querySelector('.menu-category.active').classList.remove('active');
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+
+                    // プランタイトルの表示制御
+                    const partyPlanTitle = document.getElementById('party-plan-title');
+                    if (partyPlanTitle) {
+                        if (tabId === 'party') {
+                            partyPlanTitle.style.display = 'block';
+                        } else {
+                            partyPlanTitle.style.display = 'none';
+                        }
+                    }
+
+                    // タブ切り替え時にリスト表示をリセット
+                    const menuLists = document.querySelectorAll(`#${tabId} .menu-list`);
+                    if (tabId === 'dishes') {
+                        menuLists.forEach((menuList, index) => {
+                            if (index === 0) {
+                                menuList.classList.add('show');
+                            } else {
+                                menuList.classList.remove('show');
+                            }
+                        });
+                    } else if (tabId === 'drinks') {
+                        menuLists.forEach((menuList, index) => {
+                            if (index === 0) {
+                                menuList.classList.add('show');
+                            } else {
+                                menuList.classList.remove('show');
+                            }
+                        });
+                    } else if (tabId === 'yakitori') {
+                        // 焼き鳥セクションの初期表示設定（上から12段目まで、手羽先まで含む）
+                        const allItems = document.querySelectorAll(`#${tabId} .menu-list-item`);
+                        allItems.forEach((item, index) => {
+                            if (index < 12) {
+                                item.style.display = 'flex';
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        });
+                        // 焼き野菜とトッピングセクションは非表示
+                        const menuLists = document.querySelectorAll(`#${tabId} .menu-list`);
+                        menuLists.forEach((menuList, index) => {
+                            if (index === 0) {
+                                menuList.classList.add('show');
+                            } else {
+                                menuList.classList.remove('show');
+                            }
+                        });
+                    } else {
+                        menuLists.forEach(menuList => {
+                            menuList.classList.remove('show');
+                        });
+                    }
+                    const closeBtn = document.querySelector(`#${tabId} .close-btn`);
+                    if (closeBtn) {
+                        closeBtn.classList.remove('show');
+                    }
+                    const loadMoreBtn = document.querySelector(`#${tabId} .load-more-btn`);
+                    if (loadMoreBtn) {
+                        loadMoreBtn.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // もっと見るボタンの処理
+            loadMoreButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    if (category === 'dishes') {
+                        const menuLists = document.querySelectorAll(`#${category} .menu-list`);
+                        menuLists.forEach(menuList => {
+                            menuList.classList.add('show');
+                        });
+                        this.classList.add('hidden');
+                        const closeBtn = document.querySelector(`#${category} .close-btn`);
+                        if (closeBtn) {
+                            closeBtn.classList.add('show');
+                        }
+                    } else if (category === 'drinks') {
+                        const menuLists = document.querySelectorAll(`#${category} .menu-list`);
+                        menuLists.forEach(menuList => {
+                            menuList.classList.add('show');
+                        });
+                        this.classList.add('hidden');
+                        const closeBtn = document.querySelector(`#${category} .close-btn`);
+                        if (closeBtn) {
+                            closeBtn.classList.add('show');
+                        }
+                    } else if (category === 'yakitori') {
+                        const hiddenItems = document.querySelectorAll(`#${category} .menu-list-item[style*="display: none"]`);
+                        hiddenItems.forEach(item => {
+                            item.style.display = 'flex';
+                        });
+                        // 焼き野菜とトッピングセクションを表示
+                        const menuLists = document.querySelectorAll(`#${category} .menu-list`);
+                        menuLists.forEach(menuList => {
+                            menuList.classList.add('show');
+                        });
+                        this.classList.add('hidden');
+                        const closeBtn = document.querySelector(`#${category} .close-btn`);
+                        if (closeBtn) {
+                            closeBtn.classList.add('show');
+                        }
+                    } else {
+                        const menuItems = document.querySelectorAll(`#${category} .menu-item:not(.show)`);
+                        menuItems.forEach(item => {
+                            item.classList.add('show');
+                        });
+                        const menuLists = document.querySelectorAll(`#${category} .menu-list`);
+                        menuLists.forEach(menuList => {
+                            menuList.classList.add('show');
+                        });
+                        if (document.querySelectorAll(`#${category} .menu-item:not(.show)`).length === 0) {
+                            this.classList.add('hidden');
+                        }
+                        const closeBtn = document.querySelector(`#${category} .close-btn`);
+                        if (closeBtn) {
+                            closeBtn.classList.add('show');
+                        }
+                    }
+                });
+            });
+
+            // 閉じるボタンの処理
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    if (category === 'dishes') {
+                        const menuLists = document.querySelectorAll(`#${category} .menu-list`);
+                        menuLists.forEach((menuList, index) => {
+                            if (index === 0) {
+                                menuList.classList.add('show');
+                            } else {
+                                menuList.classList.remove('show');
+                            }
+                        });
+                        const loadMoreBtn = document.querySelector(`#${category} .load-more-btn`);
+                        if (loadMoreBtn) {
+                            loadMoreBtn.classList.remove('hidden');
+                        }
+                        this.classList.remove('show');
+                    } else if (category === 'drinks') {
+                        const menuLists = document.querySelectorAll(`#${category} .menu-list`);
+                        menuLists.forEach((menuList, index) => {
+                            if (index === 0) {
+                                menuList.classList.add('show');
+                            } else {
+                                menuList.classList.remove('show');
+                            }
+                        });
+                        const loadMoreBtn = document.querySelector(`#${category} .load-more-btn`);
+                        if (loadMoreBtn) {
+                            loadMoreBtn.classList.remove('hidden');
+                        }
+                        this.classList.remove('show');
+                    } else if (category === 'yakitori') {
+                        const allItems = document.querySelectorAll(`#${category} .menu-list-item`);
+                        allItems.forEach((item, index) => {
+                            if (index >= 12) {
+                                item.style.display = 'none';
+                            } else {
+                                item.style.display = 'flex';
+                            }
+                        });
+                        // 焼き野菜とトッピングセクションを非表示
+                        const menuLists = document.querySelectorAll(`#${category} .menu-list`);
+                        menuLists.forEach((menuList, index) => {
+                            if (index === 0) {
+                                menuList.classList.add('show');
+                            } else {
+                                menuList.classList.remove('show');
+                            }
+                        });
+                        const loadMoreBtn = document.querySelector(`#${category} .load-more-btn`);
+                        if (loadMoreBtn) {
+                            loadMoreBtn.classList.remove('hidden');
+                        }
+                        this.classList.remove('show');
+                    } else {
+                        const menuItems = document.querySelectorAll(`#${category} .menu-item.show`);
+                        Array.from(menuItems).slice(8).forEach(item => {
+                            item.classList.remove('show');
+                        });
+                        const menuLists = document.querySelectorAll(`#${category} .menu-list`);
+                        menuLists.forEach(menuList => {
+                            menuList.classList.remove('show');
+                        });
+                        const loadMoreBtn = document.querySelector(`#${category} .load-more-btn`);
+                        if (loadMoreBtn) {
+                            loadMoreBtn.classList.remove('hidden');
+                        }
+                        this.classList.remove('show');
+                    }
+                });
+            });
+
+            // バーガーメニューの処理
+            mobileMenuBtn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+
+            // メニュー項目をクリックした時の処理
+            const navLinks = document.querySelectorAll('#nav ul li a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenuBtn.classList.remove('active');
+                    nav.classList.remove('active');
+                });
+            });
+
+            // プラン詳細の表示/非表示切り替え
+            const planToggles = document.querySelectorAll('.plan-toggle');
+            planToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const planId = this.getAttribute('data-plan');
+                    const details = document.getElementById(planId + '-details');
+                    
+                    // 他のプラン詳細を閉じる
+                    document.querySelectorAll('.plan-details').forEach(detail => {
+                        if (detail !== details) {
+                            detail.classList.remove('show');
+                        }
+                    });
+                    
+                    // 他のプラントグルを非アクティブにする
+                    document.querySelectorAll('.plan-toggle').forEach(tog => {
+                        if (tog !== this) {
+                            tog.classList.remove('active');
+                        }
+                    });
+                    
+                    // 現在のプラン詳細を切り替え
+                    details.classList.toggle('show');
+                    this.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

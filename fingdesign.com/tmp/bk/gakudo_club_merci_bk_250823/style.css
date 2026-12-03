@@ -1,0 +1,117 @@
+/* Tailwind設定 */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+/* カスタムカラー */
+:root {
+    --primary: #FFB74D;
+    --secondary: #4FC3F7;
+}
+
+/* カスタムボーダーラディウス */
+.rounded-button {
+    border-radius: 8px;
+}
+
+/* ヒーロー画像スライダー */
+.hero-slide {
+    transition: opacity 1s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-slide:not(.active) {
+    opacity: 0;
+}
+
+/* スライドインジケーター */
+.slide-indicator {
+    cursor: pointer;
+    background-color: rgba(255, 183, 77, 0.4);
+    border: 2px solid rgba(255, 183, 77, 0.6);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.slide-indicator.active {
+    background-color: rgba(255, 183, 77, 0.9) !important;
+    border-color: rgba(255, 183, 77, 1);
+    transform: scale(1.2);
+    box-shadow: 0 4px 8px rgba(255, 183, 77, 0.4);
+}
+
+.slide-indicator:hover {
+    background-color: rgba(255, 183, 77, 0.7) !important;
+    transform: scale(1.1);
+    box-shadow: 0 3px 6px rgba(255, 183, 77, 0.3);
+}
+
+/* プルダウンメニュー */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
+}
+
+.dropdown-content a {
+    color: #374151;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s ease;
+    border-radius: 6px;
+    margin: 4px;
+}
+
+.dropdown-content a:hover {
+    background-color: #f3f4f6;
+    color: var(--primary);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown:hover .dropdown-toggle {
+    color: var(--primary);
+}
+
+/* モバイル用プルダウンメニュー */
+.mobile-dropdown {
+    position: relative;
+}
+
+.mobile-dropdown-content {
+    display: none;
+    background-color: #f9fafb;
+    padding-left: 1rem;
+}
+
+.mobile-dropdown-content a {
+    color: #6b7280;
+    padding: 8px 16px;
+    text-decoration: none;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.mobile-dropdown-content a:hover {
+    color: var(--primary);
+}
+
+.mobile-dropdown.active .mobile-dropdown-content {
+    display: block;
+}

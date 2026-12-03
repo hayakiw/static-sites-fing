@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1日の流れ・年間行事 - 学童クラブメルシー</title>
+
+    <!--#include virtual="meta.shtml" -->
+</head>
+<body class="bg-gray-50">
+    <!-- SVG Icons -->
+    <svg style="display: none;">
+        <defs>
+            <symbol id="icon-home" viewBox="0 0 24 24">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </symbol>
+            <symbol id="icon-calendar" viewBox="0 0 24 24">
+                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+            </symbol>
+            <symbol id="icon-phone" viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </symbol>
+            <symbol id="icon-menu" viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </symbol>
+            <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+            </symbol>
+            <symbol id="icon-mail" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <!--#include virtual="header.shtml" -->
+
+    <!-- Breadcrumb -->
+    <div class="pt-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex items-center space-x-2 text-sm text-gray-600">
+                <a href="index.shtml" class="hover:text-primary transition-colors flex items-center">
+                    <svg class="icon icon-sm mr-1"><use href="#icon-home"></use></svg>
+                    トップページ
+                </a>
+                <span class="text-gray-400">></span>
+                <span class="text-primary font-medium">1日の流れ・年間行事</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">1日の流れ・年間行事</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                学童クラブメルシーでの1日の過ごし方と、年間を通じて開催する様々な行事をご紹介します。
+                子どもたちの成長を支える楽しい活動をご用意しています。
+            </p>
+        </div>
+
+        <!-- Daily Schedule Section -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">1日の流れ</h2>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <img src="images/img02.png" alt="1日の活動の様子" class="rounded-lg shadow-md w-full h-80 object-cover">
+                        </div>
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">メルシーでの1日</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                学童クラブメルシーでは、子どもたちが安心して楽しく過ごせるよう、バランスの取れた活動を行っています。
+                                少人数制で一人ひとりに目が届く環境で、学習習慣の定着と豊かな体験をサポートします。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Simplified Daily Activities -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl text-center">
+                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">宿題・学習サポート</h3>
+                            <p class="text-gray-600">集中して宿題に取り組む時間。スタッフが一人ひとりのペースに合わせてサポートし、学習習慣の定着を図ります。</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl text-center">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">おやつタイム</h3>
+                            <p class="text-gray-600">みんなでおやつを食べる楽しい時間。栄養バランスを考えた手作りおやつや、季節の果物などを提供します。</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl text-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H16c-.8 0-1.54.37-2.01.99L12 11l-1.99-2.01A2.5 2.5 0 0 0 8 8H5.46c-.8 0-1.54.37-2.01.99L1 14.37V22h2v-6h2.5l2.5 7.5h2L8 16h2l2 7.5h2l-2.5-7.5H14v6h2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">自由遊び・活動</h3>
+                            <p class="text-gray-600">工作、読書、外遊び、室内ゲームなど、子どもたちの興味に合わせた多様な活動を提供します。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Navigation -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">年間行事一覧</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="#spring" class="bg-gradient-to-r from-pink-100 to-pink-200 hover:from-pink-200 hover:to-pink-300 rounded-lg p-4 text-center transition-all duration-300">
+                    <div class="text-2xl mb-2">🌸</div>
+                    <h3 class="font-semibold text-gray-800">春の行事</h3>
+                    <p class="text-sm text-gray-600">4月〜6月</p>
+                </a>
+                <a href="#summer" class="bg-gradient-to-r from-blue-100 to-blue-200 hover:from-blue-200 hover:to-blue-300 rounded-lg p-4 text-center transition-all duration-300">
+                    <div class="text-2xl mb-2">☀️</div>
+                    <h3 class="font-semibold text-gray-800">夏の行事</h3>
+                    <p class="text-sm text-gray-600">7月〜9月</p>
+                </a>
+                <a href="#autumn" class="bg-gradient-to-r from-orange-100 to-orange-200 hover:from-orange-200 hover:to-orange-300 rounded-lg p-4 text-center transition-all duration-300">
+                    <div class="text-2xl mb-2">🍂</div>
+                    <h3 class="font-semibold text-gray-800">秋の行事</h3>
+                    <p class="text-sm text-gray-600">10月〜12月</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Spring Events -->
+        <section id="spring" class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-pink-500 to-pink-600 text-white p-6">
+                    <h2 class="text-2xl font-bold flex items-center">
+                        <span class="text-3xl mr-3">🌸</span>
+                        春の行事（4月〜6月）
+                    </h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid lg:grid-cols-2 gap-8 items-start">
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-pink-400 pl-4">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">4月</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">4/1</span>
+                                    <span>新年度開始、入室式</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">4/8</span>
+                                    <span>保護者説明会</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">4/29</span>
+                                    <span>春の遠足（桜見学）</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-l-4 border-pink-400 pl-4">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">5月</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">5/3</span>
+                                    <span>こどもの日お祝い会</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">5/15</span>
+                                    <span>母の日感謝会</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">5/下旬</span>
+                                    <span>春の運動会</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-l-4 border-pink-400 pl-4">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">6月</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">6/1</span>
+                                    <span>プール開き</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">6/15</span>
+                                    <span>父の日感謝会</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">6/下旬</span>
+                                    <span>梅雨の時期の室内活動</span>
+                                </li>
+                            </ul>
+                            </div>
+                        </div>
+                        <div class="lg:order-first">
+                            <img src="images/img05.png" alt="春の行事の様子" class="rounded-lg shadow-md w-full h-80 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summer Events -->
+        <section id="summer" class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6">
+                    <h2 class="text-2xl font-bold flex items-center">
+                        <span class="text-3xl mr-3">☀️</span>
+                        夏の行事（7月〜9月）
+                    </h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid lg:grid-cols-2 gap-8 items-start">
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-blue-400 pl-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">7月</h3>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">7/7</span>
+                                        <span>七夕の集い</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">7/15</span>
+                                        <span>夏祭り</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">7/下旬</span>
+                                        <span>水遊び大会</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="border-l-4 border-blue-400 pl-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">8月</h3>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">8/1-31</span>
+                                        <span>夏季特別プログラム</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">8/15</span>
+                                        <span>お盆の集い</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">8/下旬</span>
+                                        <span>夏の工作教室</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="border-l-4 border-blue-400 pl-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">9月</h3>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">9/1</span>
+                                        <span>防災の日・避難訓練</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">9/15</span>
+                                        <span>敬老の日感謝会</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">9/下旬</span>
+                                        <span>秋の遠足</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <img src="images/img04.png" alt="夏の行事の様子" class="rounded-lg shadow-md w-full h-80 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Autumn Events -->
+        <section id="autumn" class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white p-6">
+                    <h2 class="text-2xl font-bold flex items-center">
+                        <span class="text-3xl mr-3">🍂</span>
+                        秋の行事（10月〜12月）
+                    </h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid lg:grid-cols-2 gap-8 items-start">
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-orange-400 pl-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">10月</h3>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">10/1</span>
+                                        <span>運動会</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">10/15</span>
+                                        <span>ハロウィンパーティー</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">10/下旬</span>
+                                        <span>芋掘り遠足</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="border-l-4 border-orange-400 pl-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">11月</h3>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">11/3</span>
+                                        <span>文化の日・作品展</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">11/15</span>
+                                        <span>七五三お祝い会</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">11/下旬</span>
+                                        <span>秋の収穫祭</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="border-l-4 border-orange-400 pl-4">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">12月</h3>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">12/1</span>
+                                        <span>クリスマス準備開始</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">12/25</span>
+                                        <span>クリスマスパーティー</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded-full mr-3 mt-1">12/31</span>
+                                        <span>大晦日・年越し会</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="lg:order-first">
+                            <img src="images/main_img03.png" alt="秋の行事の様子" class="rounded-lg shadow-md w-full h-80 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Regular Activities -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">定期的な活動</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                            <span class="text-2xl mr-2">📚</span>
+                            週例活動
+                        </h3>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>• 宿題サポート時間</li>
+                            <li>• 読書タイム</li>
+                            <li>• 工作・創作活動</li>
+                            <li>• 体育・運動遊び</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                            <span class="text-2xl mr-2">🎂</span>
+                            月例活動
+                        </h3>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>• 誕生日会</li>
+                            <li>• 安全指導・避難訓練</li>
+                            <li>• 身体測定</li>
+                            <li>• 保護者懇談会</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <!-- section class="bg-primary rounded-lg p-8 text-white text-center">
+            <h2 class="text-2xl font-bold mb-4">行事についてのお問い合わせ</h2>
+            <p class="text-lg mb-6">年間行事についてご質問がございましたら、お気軽にお問い合わせください。</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:070-2350-7332" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2"><use href="#icon-phone"></use></svg>
+                    お電話
+                </a>
+                <a href="mailto:goudouin62@outlook.jp" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2"><use href="#icon-mail"></use></svg>
+                    メール
+                </a>
+                <a href="https://line.me/ti/p/@merci-gakudo" class="bg-green-500 text-white font-semibold px-6 py-3 rounded-lg hover:bg-green-600 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    LINE
+                </a>
+            </div>
+        </section -->
+    </main>
+
+    <!-- Footer -->
+    <!--#include virtual="footer.shtml" -->
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // モバイルプルダウンメニューのトグル
+        const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+        mobileDropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = this.closest('.mobile-dropdown');
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

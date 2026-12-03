@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>米子市の学童クラブメルシー</title>
+
+<!--#include virtual="meta.shtml" -->
+
+</head>
+<body class="font-sans">
+<!--#include virtual="svg-icons.shtml" -->
+
+<!--#include virtual="header.shtml" -->
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+<!-- 背景画像スライダー -->
+<div class="absolute inset-0">
+  <!-- 画像1 -->
+  <div class="hero-slide active absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('images/main_img01.png');"></div>
+  <!-- 画像2 -->
+  <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0" style="background-image: url('images/main_img02.png');"></div>
+  <!-- 画像3 -->
+  <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat opacity-0" style="background-image: url('images/main_img03.png');"></div>
+
+  <div class="absolute inset-0 backdrop-blur-[20px] pointer-events-none"
+     style="
+       -webkit-mask-image: radial-gradient(circle, rgba(255,255,255,0.1) 70%, rgba(0,0,0,1) 100%);
+       -webkit-mask-repeat: no-repeat;
+       -webkit-mask-position: center;
+       -webkit-mask-size: cover;
+       mask-image: radial-gradient(circle, rgba(255,255,255,0.1) 70%, rgba(0,0,0,1) 100%);
+       mask-repeat: no-repeat;
+       mask-position: center;
+       mask-size: cover;
+     ">
+  </div>
+</div>
+<!-- スライドインジケーター -->
+<div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+  <div class="flex space-x-3">
+    <button class="slide-indicator active w-3 h-3 rounded-full transition-all duration-300" data-slide="0"></button>
+    <button class="slide-indicator w-3 h-3 rounded-full transition-all duration-300" data-slide="1"></button>
+    <button class="slide-indicator w-3 h-3 rounded-full transition-all duration-300" data-slide="2"></button>
+  </div>
+</div>
+
+<div class="relative max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center z-10">
+    <!-- div class="relative p-8 backdrop-blur-sm shadow-lg border border-white/20 mb-6" -->
+    <div class="bg-white/80 backdrop-blur-sm p-8 shadow-lg border border-white/20 mb-16 
+            rounded-[60%_40%_50%_50%/30%_60%_40%_70%]">
+
+        <h1 class="text-4xl md:text-6xl font-extrabold text-center mb-3
+           bg-clip-text text-transparent 
+           bg-gradient-to-r from-yellow-400 via-orange-400 to-red-500
+           leading-tight">
+            遊びも学びも<br>のびのび成長！
+        </h1>
+
+        <p class="text-xl">
+            <span class="font-bold text-[#C69468]">2025年7月25日新規開所</span>
+        </p>
+    </div>
+
+    <div class="">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="contact" class="bg-primary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-primary/90 transition-colors">
+                無料見学・お問い合わせ
+            </a>
+            <a href="tel:070-2350-7332" class="bg-secondary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-secondary/90 transition-colors flex items-center justify-center">
+                <svg class="icon icon-md icon-white mr-3">
+                  <use href="#icon-phone-button"></use>
+                </svg>
+                今すぐ電話する
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- アニメーション用 -->
+<div class="absolute inset-0 overflow-hidden z-10 pointer-events-none">
+    <div class="top-content-taiyou taiyou"></div>
+    <div class="top-content-moon moon"></div>
+    <div class="top-content-toys toys"></div>
+    <div class="top-content-study study"></div>
+</div>
+
+</section>
+
+<!-- お知らせセクション -->
+<section id="news" class="py-16 bg-white">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12 scroll-animate">
+<h3 class="text-3xl font-bold text-gray-900 mb-4">新着情報</h3>
+<p class="text-gray-600">学童クラブメルシーからの最新情報をお届けします</p>
+</div>
+
+<div class="grid md:grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- お知らせ1 -->
+<div class="bg-white border border-gray-200 rounded-xl shadow-md hover:shadow-lg transition-shadow cursor-pointer news-item scroll-animate scroll-animate-delay-1" data-news-id="1">
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">重要</span>
+<span class="text-sm text-gray-500">2025年1月15日</span>
+</div>
+<h4 class="text-lg font-semibold text-gray-900 mb-3 line-clamp-2">2026年度（令和8年度）入会受付開始のお知らせ</h4>
+<p class="text-gray-600 text-sm line-clamp-3">2025年度（令和7年度）の入会も随時受け付けております。定員25名の少人数制で、一人ひとりにしっかりと目が届く環境をご提供いたします。</p>
+<div class="mt-4 flex items-center text-primary text-sm font-medium">
+<span>詳細を見る</span>
+<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+</svg>
+</div>
+</div>
+</div>
+
+<!-- お知らせ2 -->
+<div class="bg-white border border-gray-200 rounded-xl shadow-md hover:shadow-lg transition-shadow cursor-pointer news-item scroll-animate scroll-animate-delay-3" data-news-id="3">
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">お知らせ</span>
+<span class="text-sm text-gray-500">2025年1月5日</span>
+</div>
+<h4 class="text-lg font-semibold text-gray-900 mb-3 line-clamp-2">見学・相談会のご案内</h4>
+<p class="text-gray-600 text-sm line-clamp-3">平日の午後2時から6時まで、随時見学・相談を受け付けております。お気軽にお問い合わせください。</p>
+<div class="mt-4 flex items-center text-primary text-sm font-medium">
+<span>詳細を見る</span>
+<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- お知らせモーダル -->
+<div id="news-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+<div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 id="modal-title" class="text-2xl font-bold text-gray-900"></h3>
+<button id="close-modal" class="text-gray-400 hover:text-gray-600 transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+</svg>
+</button>
+</div>
+<div class="flex items-center space-x-4 mb-6">
+<span id="modal-category" class="px-3 py-1 rounded-full text-sm font-medium text-white"></span>
+<span id="modal-date" class="text-sm text-gray-500"></span>
+</div>
+<div id="modal-content" class="text-gray-700 leading-relaxed">
+</div>
+<div class="mt-8 flex justify-end">
+<button id="modal-close-btn" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+閉じる
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<section id="about" class="py-20 bg-orange-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="scroll-slide-left">
+<h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+ありがとうの気持ちを<br>
+大切にする学童クラブ
+</h3>
+<div class="text-lg text-gray-700 leading-relaxed space-y-4">
+<p>
+「merci（メルシー）」はフランス語で"ありがとう"。
+</p>
+<p>
+大人に見守られながら、子どもたちが「ありがとう」の心を育み、自分らしく成長できる。
+</p>
+<p>
+そんな温かい居場所を目指して、メルシーは誕生しました。
+</p>
+</div>
+</div>
+<div class="relative scroll-slide-right">
+<img src="images/about01.png" alt="メルシーの様子" class="rounded-xl shadow-lg object-cover object-top w-full h-80">
+</div>
+</div>
+</div>
+</section>
+<section id="features" class="py-16 bg-white">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12 scroll-animate">
+<h3 class="text-3xl font-bold text-gray-900 mb-4">メルシーの魅力</h3>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100 scroll-animate scroll-animate-delay-1">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-user"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">保護者の就労有無に関わらず利用可能</h4>
+<p class="text-gray-600">どなたでもご利用いただけます。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100 scroll-animate scroll-animate-delay-2">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-home"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">アットホームな雰囲気で！</h4>
+<p class="text-gray-600">定員25名の少人数制で、一人ひとりにしっかりと目が届きます。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100 scroll-animate scroll-animate-delay-3">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-calendar"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">年間を通して楽しいイベントを開催</h4>
+<p class="text-gray-600">いろいろな体験を通して楽しい思い出づくりをサポート。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100 scroll-animate scroll-animate-delay-4">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-education"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">社会性・マナーを育む生活指導</h4>
+<p class="text-gray-600">集団生活の中で、社会性やマナーを自然に身につけられます。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100 scroll-animate scroll-animate-delay-5">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-palette"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">工作やオリジナル制作で創造力を伸ばす</h4>
+<p class="text-gray-600">一人一人の個性や関心に寄り添い、工作やものづくりを通じて創造力を引き出します。</p>
+</div>
+<div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow border border-gray-100 md:col-span-2 lg:col-span-1 scroll-animate scroll-animate-delay-1">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg mb-4">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-run"></use>
+</svg>
+</div>
+<h4 class="text-xl font-semibold text-gray-900 mb-3">スポットでのご利用も可能です</h4>
+<p class="text-gray-600">土曜日のみ、振替休日、長期休暇（春休み、夏休み、冬休み）のみのご利用も可能です。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="info" class="py-20 bg-gradient-to-br from-blue-50 to-indigo-100">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+
+</div>
+
+<!-- 入会案内バナー -->
+<div class="bg-gradient-to-r from-primary to-orange-400 rounded-2xl shadow-lg p-8 text-white text-center mb-12 scroll-scale">
+<div class="max-w-4xl mx-auto">
+<h4 class="text-3xl font-bold mb-4">入会案内</h4>
+<p class="text-xl mb-6 opacity-90">
+学童クラブメルシーへの入会についてご案内いたします。<br>
+お子様の健やかな成長をサポートする環境をご提供いたします。
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a href="entry" class="bg-white text-primary px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors inline-flex items-center justify-center">
+<svg class="icon icon-lg mr-2">
+  <use href="#icon-education"></use>
+</svg>
+詳細を見る
+</a>
+<!-- a href="contact" class="bg-white/20 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/30 transition-colors inline-flex items-center justify-center">
+<svg class="icon icon-lg mr-2">
+  <use href="#icon-phone"></use>
+</svg>
+お問い合わせ
+</a -->
+</div>
+</div>
+</div>
+
+<!-- 基本情報カード -->
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 text-center scroll-animate scroll-animate-delay-1">
+<div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-primary to-orange-400 rounded-2xl mx-auto mb-4">
+<svg class="icon icon-xl text-white">
+  <use href="#icon-time"></use>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-gray-900 mb-2">開所時間</h4>
+<p class="text-gray-600 text-sm">平日: 放課後〜18:30<br>土曜: 8:00〜18:00</p>
+</div>
+
+<div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 text-center scroll-animate scroll-animate-delay-2">
+<div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-primary to-orange-400 rounded-2xl mx-auto mb-4">
+<svg class="icon icon-xl text-white">
+  <use href="#icon-capacity"></use>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-gray-900 mb-2">定員</h4>
+<p class="text-gray-600 text-sm">25名<br><span class="text-sm text-gray-500">（少人数制）</span></p>
+</div>
+
+<div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 text-center scroll-animate scroll-animate-delay-3">
+<div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-green-500 to-emerald-400 rounded-2xl mx-auto mb-4">
+<svg class="icon icon-xl text-white">
+  <use href="#icon-district"></use>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-gray-900 mb-2">対象</h4>
+<p class="text-gray-600 text-sm">小学1年生〜6年生<br><span class="text-sm text-gray-500">（学区外も可）</span></p>
+</div>
+
+<div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-white/20 text-center scroll-animate scroll-animate-delay-4">
+<div class="w-16 h-16 flex items-center justify-center bg-gradient-to-r from-purple-500 to-pink-400 rounded-2xl mx-auto mb-4">
+<svg class="icon icon-xl text-white">
+  <use href="#icon-education"></use>
+</svg>
+</div>
+<h4 class="text-xl font-bold text-gray-900 mb-2">特徴</h4>
+<p class="text-gray-600 text-sm">少人数制で<br><span class="text-sm text-gray-500">一人ひとりに目が届く</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 scroll-animate">
+<h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">保護者の皆さまへ</h3>
+</div>
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="scroll-slide-left">
+<div class="text-lg text-gray-700 leading-relaxed mb-8">
+<p>
+メルシーは、子どもたち一人ひとりにしっかり目が届く少人数制。学校帰りや長期休みも安心して預けられます。学区外の小学生も利用できる柔軟な体制で、地域に開かれた学童クラブです。
+</p>
+</div>
+<div class="bg-orange-50 p-6 rounded-xl border-l-4 border-primary">
+<div class="flex items-start space-x-4">
+<div>
+<p class="text-sm text-gray-500">小学3年生の母</p>
+<p class="text-gray-700 mb-2">「少人数制なので、先生方が一人ひとりをしっかり見てくださり、安心して預けることができます。子どもも毎日楽しく通っています。」</p>
+</div>
+</div>
+</div>
+</div>
+<div class="scroll-slide-right">
+<img src="images/about02.png" alt="保護者の安心" class="rounded-xl shadow-lg object-cover object-top w-full h-80">
+</div>
+</div>
+</div>
+</section>
+<section id="access" class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 scroll-animate">
+<h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">アクセス</h3>
+</div>
+<!-- スマホ表示（デフォルト） -->
+<div class="lg:hidden">
+<div class="grid gap-12">
+<div>
+<div class="bg-white p-8 rounded-xl shadow-md">
+<div class="space-y-8">
+<div class="text-center">
+<h4 class="text-2xl font-bold text-gray-900 mb-6">アクセス情報</h4>
+</div>
+<div class="space-y-6">
+<div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-location"></use>
+</svg>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-gray-900 mb-1">住所</h4>
+<p class="text-gray-700 text-sm leading-relaxed">〒689-3553<br>鳥取県西伯郡日吉津村日吉84-1<br>T&Yビル 2階6号室</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-contact-info"></use>
+</svg>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-gray-900 mb-1">電話番号</h4>
+<p class="text-gray-700 text-lg font-medium">070-2350-7332</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-mail"></use>
+</svg>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-gray-900 mb-1">メールアドレス</h4>
+<p class="text-gray-700 text-sm break-all">goudouin62@outlook.jp</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 外観写真セクション（スマホ） -->
+<div class="mt-8 pt-6 border-t border-gray-200">
+<h4 class="font-semibold text-gray-900 mb-4 text-center">学童クラブ メルシー外観</h4>
+<div class="flex justify-center">
+<div class="relative group max-w-md w-full">
+<img src="images/building_exterior_01.png" alt="学童クラブメルシー外観写真" 
+     class="w-full h-64 object-cover rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+<div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 rounded-lg"></div>
+</div>
+</div>
+<p class="text-sm text-gray-500 text-center mt-3">
+T&Yビル2階6号室でお子様をお迎えいたします
+</p>
+</div>
+</div>
+</div>
+<div>
+<div class="bg-white rounded-xl shadow-md overflow-hidden h-80">
+<iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d801.5606883930326!2d133.37995700450628!3d35.430026933978745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3556f768e7415715%3A0x4aaaa68097bf4746!2z5a2m56ul44Kv44Op44OW44Oh44Or44K344O8!5e0!3m2!1sja!2sjp!4v1757373818047!5m2!1sja!2sjp" 
+  width="100%" 
+  height="100%" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+
+<!-- デスクトップ表示 -->
+<div class="hidden lg:block">
+<!-- 上段：住所情報と外観写真 -->
+<div class="grid lg:grid-cols-2 gap-8 mb-8">
+<div>
+<div class="bg-white p-8 rounded-xl shadow-md h-full flex flex-col justify-center">
+<div class="space-y-8">
+<div class="text-center">
+<h4 class="text-2xl font-bold text-gray-900 mb-6">アクセス情報</h4>
+</div>
+<div class="space-y-6">
+<div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-location"></use>
+</svg>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-gray-900 mb-1">住所</h4>
+<p class="text-gray-700 text-sm leading-relaxed">〒689-3553<br>鳥取県西伯郡日吉津村日吉84-1<br>T&Yビル 2階6号室</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-contact-info"></use>
+</svg>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-gray-900 mb-1">電話番号</h4>
+<p class="text-gray-700 text-lg font-medium">070-2350-7332</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+<div class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full">
+<svg class="icon icon-lg icon-primary">
+  <use href="#icon-mail"></use>
+</svg>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-gray-900 mb-1">メールアドレス</h4>
+<p class="text-gray-700 text-sm break-all">goudouin62@outlook.jp</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="bg-white p-8 rounded-xl shadow-md h-full">
+<h4 class="font-semibold text-gray-900 mb-4 text-center">学童クラブ メルシー外観</h4>
+<div class="relative group">
+<img src="images/building_exterior_01.png" alt="学童クラブメルシー外観写真" 
+     class="w-full h-80 object-cover rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+<div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 rounded-lg"></div>
+</div>
+<p class="text-sm text-gray-500 text-center mt-3">
+T&Yビル2階6号室でお子様をお迎えいたします
+</p>
+</div>
+</div>
+</div>
+
+<!-- 下段：Googleマップ（横長） -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden h-80">
+<iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d801.5606883930326!2d133.37995700450628!3d35.430026933978745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3556f768e7415715%3A0x4aaaa68097bf4746!2z5a2m56ul44Kv44Op44OW44Oh44Or44K344O8!5e0!3m2!1sja!2sjp!4v1757373818047!5m2!1sja!2sjp" 
+  width="100%" 
+  height="100%" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-primary text-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h3 class="text-3xl md:text-4xl font-bold mb-6 scroll-animate">見学・相談受付中！</h3>
+<p class="text-xl mb-8 opacity-90 scroll-animate scroll-animate-delay-1">
+お気軽にお問い合わせください。<br>
+子どもたちの新しい居場所を、ぜひ一度見学にお越しください。
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center scroll-animate scroll-animate-delay-2">
+<a href="contact" class="bg-white text-primary px-8 py-4 !rounded-button font-semibold text-lg hover:bg-gray-50 transition-colors whitespace-nowrap">
+無料見学を申し込む
+</a>
+<a href="tel:070-2350-7332" class="bg-secondary text-white px-8 py-4 !rounded-button font-semibold text-lg hover:bg-secondary/90 transition-colors whitespace-nowrap flex items-center justify-center">
+<svg class="icon icon-md icon-white mr-3">
+  <use href="#icon-phone-button"></use>
+</svg>
+今すぐ電話する（070-2350-7332）
+</a>
+</div>
+</div>
+</section>
+
+
+<!--#include virtual="footer.shtml" -->
+
+<script id="mobile-menu">
+document.addEventListener('DOMContentLoaded', function() {
+const menuButton = document.querySelector('button.md\\:hidden');
+const nav = document.querySelector('nav.hidden');
+if (menuButton && nav) {
+menuButton.addEventListener('click', function() {
+nav.classList.toggle('hidden');
+nav.classList.toggle('flex');
+nav.classList.toggle('flex-col');
+nav.classList.toggle('absolute');
+nav.classList.toggle('top-16');
+nav.classList.toggle('left-0');
+nav.classList.toggle('right-0');
+nav.classList.toggle('bg-white');
+nav.classList.toggle('shadow-lg');
+nav.classList.toggle('p-4');
+nav.classList.toggle('space-y-4');
+});
+}
+});
+</script>
+<script id="smooth-scroll">
+document.addEventListener('DOMContentLoaded', function() {
+const links = document.querySelectorAll('a[href^="#"]');
+links.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const targetId = this.getAttribute('href');
+const targetElement = document.querySelector(targetId);
+if (targetElement) {
+const headerHeight = 64;
+const targetPosition = targetElement.offsetTop - headerHeight;
+window.scrollTo({
+top: targetPosition,
+behavior: 'smooth'
+});
+}
+});
+});
+});
+</script>
+<script id="hero-slider">
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.hero-slide');
+    const indicators = document.querySelectorAll('.slide-indicator');
+    let currentSlide = 0;
+    let slideInterval;
+    
+    function showSlide(index) {
+        // スライドの切り替え
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+        });
+        
+        // インジケーターの更新
+        indicators.forEach((indicator, i) => {
+            indicator.classList.toggle('active', i === index);
+        });
+        
+        currentSlide = index;
+    }
+    
+    function nextSlide() {
+        const nextIndex = (currentSlide + 1) % slides.length;
+        showSlide(nextIndex);
+    }
+    
+    function startSlideShow() {
+        slideInterval = setInterval(nextSlide, 4000);
+    }
+    
+    function stopSlideShow() {
+        clearInterval(slideInterval);
+    }
+    
+    // インジケーターのクリックイベント
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', function() {
+            stopSlideShow();
+            showSlide(index);
+            startSlideShow();
+        });
+    });
+    
+    // スライドショーを開始
+    startSlideShow();
+    
+    // マウスホバーでスライドショーを一時停止
+    const heroSection = document.querySelector('section');
+    heroSection.addEventListener('mouseenter', stopSlideShow);
+    heroSection.addEventListener('mouseleave', startSlideShow);
+    
+    // ヘッダーロゴのクリックイベント（ページトップにスクロール）
+    const headerLogo = document.querySelector('header a[href="#"]');
+    if (headerLogo) {
+        headerLogo.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+    
+    // モバイルメニューのトグル
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+    
+    // モバイルプルダウンメニューのトグル
+    const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+    mobileDropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            const dropdown = this.closest('.mobile-dropdown');
+            dropdown.classList.toggle('active');
+        });
+    });
+});
+</script>
+<script id="scroll-animation">
+document.addEventListener('DOMContentLoaded', function() {
+    // アニメーション対象の要素を取得
+    const animatedElements = document.querySelectorAll('.scroll-animate, .scroll-slide-left, .scroll-slide-right, .scroll-scale, .scroll-rotate');
+    
+    // Intersection Observer のオプション
+    const observerOptions = {
+        root: null, // ビューポートをルートとして使用
+        rootMargin: '0px 0px -50px 0px', // 要素が50px手前で発火
+        threshold: 0.1 // 要素の10%が見えたら発火
+    };
+    
+    // Intersection Observer のコールバック関数
+    const observerCallback = (entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // 要素が画面に入ったらアニメーションクラスを追加
+                entry.target.classList.add('animate-in');
+                
+                // 一度アニメーションが発火したら監視を停止（パフォーマンス向上）
+                observer.unobserve(entry.target);
+            }
+        });
+    };
+    
+    // Intersection Observer を作成
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    
+    // 各要素を監視対象に追加
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+    
+    // パフォーマンス向上のため、スクロールイベントの最適化
+    let ticking = false;
+    
+    function updateScrollAnimations() {
+        // 必要に応じて追加のスクロール処理をここに記述
+        ticking = false;
+    }
+    
+    function requestTick() {
+        if (!ticking) {
+            requestAnimationFrame(updateScrollAnimations);
+            ticking = true;
+        }
+    }
+    
+    // スクロールイベントリスナー（必要に応じて）
+    window.addEventListener('scroll', requestTick, { passive: true });
+});
+</script>
+
+<script id="news-modal">
+document.addEventListener('DOMContentLoaded', function() {
+    // お知らせデータ
+    const newsData = {
+        1: {
+            title: '2025年度入会受付開始のお知らせ',
+            category: '重要',
+            categoryClass: 'bg-primary',
+            date: '2025年1月15日',
+            content: `
+                <p class="mb-4">学童クラブメルシーでは、2026年度（令和8年度）の新規入会受付を開始いたします。2025年度（令和7年度）の入会も随時受け付けております。</p>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">入会対象</h4>
+                <ul class="list-disc list-inside mb-4 text-gray-700">
+                    <li>小学1年生〜6年生</li>
+                    <li>学区外のお子様もご利用いただけます</li>
+                    <li>どなたでもご利用いただけます</li>
+                </ul>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">定員・特徴</h4>
+                <ul class="list-disc list-inside mb-4 text-gray-700">
+                    <li>定員：25名（少人数制）</li>
+                    <li>一人ひとりにしっかりと目が届く環境</li>
+                    <li>アットホームな雰囲気で安心して過ごせます</li>
+                </ul>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">入会手続き</h4>
+                <p class="mb-4 text-gray-700">まずは無料見学にお越しください。見学後、入会をご希望の場合は必要書類をお渡しいたします。</p>
+                
+                <div class="bg-orange-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-700"><strong>お問い合わせ先：</strong> 070-2350-7332</p>
+                </div>
+            `
+        },
+        2: {
+            title: '春の体験会開催のお知らせ',
+            category: 'イベント',
+            categoryClass: 'bg-green-500',
+            date: '2025年1月10日',
+            content: `
+                <p class="mb-4">学童クラブメルシーでは、春の体験会を開催いたします。お子様に実際の学童クラブの雰囲気を体験していただけます。</p>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">開催日時</h4>
+                <ul class="list-disc list-inside mb-4 text-gray-700">
+                    <li>3月15日（土） 10:00〜12:00</li>
+                    <li>3月22日（土） 10:00〜12:00</li>
+                    <li>3月29日（土） 10:00〜12:00</li>
+                </ul>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">体験内容</h4>
+                <ul class="list-disc list-inside mb-4 text-gray-700">
+                    <li>工作活動（季節の工作）</li>
+                    <li>室内遊び（ボードゲーム、読書など）</li>
+                    <li>おやつタイム</li>
+                    <li>自由遊び</li>
+                </ul>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">参加対象</h4>
+                <p class="mb-4 text-gray-700">小学1年生〜6年生（保護者同伴可）</p>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">申し込み方法</h4>
+                <p class="mb-4 text-gray-700">事前予約制となっております。お電話またはメールにてお申し込みください。</p>
+                
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-700"><strong>お申し込み・お問い合わせ：</strong> 070-2350-7332</p>
+                    <p class="text-sm text-gray-700"><strong>メール：</strong> goudouin62@outlook.jp</p>
+                </div>
+            `
+        },
+        3: {
+            title: '見学・相談会のご案内',
+            category: 'お知らせ',
+            categoryClass: 'bg-blue-500',
+            date: '2025年1月5日',
+            content: `
+                <p class="mb-4">学童クラブメルシーでは、平日の午後2時から6時まで、随時見学・相談を受け付けております。</p>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">見学・相談時間</h4>
+                <ul class="list-disc list-inside mb-4 text-gray-700">
+                    <li>平日：14:00〜18:30</li>
+                    <li>土曜：8:00〜18:00</li>
+                    <li>※事前予約をお願いいたします</li>
+                </ul>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">見学内容</h4>
+                <ul class="list-disc list-inside mb-4 text-gray-700">
+                    <li>施設内の見学</li>
+                    <li>活動内容のご説明</li>
+                    <li>利用料金・入会手続きのご案内</li>
+                    <li>お子様の様子やご質問へのお答え</li>
+                </ul>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">見学時のご注意</h4>
+                <ul class="list-disc list-inside mb-4 text-gray-700">
+                    <li>見学時間は約30分程度を予定しております</li>
+                    <li>お子様と一緒にご来場いただけます</li>
+                    <li>駐車場完備（無料）</li>
+                </ul>
+                
+                <h4 class="font-semibold text-gray-900 mb-2">お申し込み方法</h4>
+                <p class="mb-4 text-gray-700">お電話またはメールにて、希望日時をお伝えください。調整の上、ご連絡いたします。</p>
+                
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <p class="text-sm text-gray-700"><strong>お申し込み・お問い合わせ：</strong> 070-2350-7332</p>
+                    <p class="text-sm text-gray-700"><strong>メール：</strong> goudouin62@outlook.jp</p>
+                    <p class="text-sm text-gray-700"><strong>住所：</strong> 〒689-3553 鳥取県西伯郡日吉津村日吉84-1 T&Yビル 2階6号室</p>
+                </div>
+            `
+        }
+    };
+
+    // モーダル要素を取得
+    const modal = document.getElementById('news-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCategory = document.getElementById('modal-category');
+    const modalDate = document.getElementById('modal-date');
+    const modalContent = document.getElementById('modal-content');
+    const closeModalBtn = document.getElementById('close-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    // お知らせアイテムのクリックイベント
+    const newsItems = document.querySelectorAll('.news-item');
+    newsItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const newsId = this.getAttribute('data-news-id');
+            const news = newsData[newsId];
+            
+            if (news) {
+                modalTitle.textContent = news.title;
+                modalCategory.textContent = news.category;
+                modalCategory.className = `px-3 py-1 rounded-full text-sm font-medium text-white ${news.categoryClass}`;
+                modalDate.textContent = news.date;
+                modalContent.innerHTML = news.content;
+                
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // スクロールを無効化
+            }
+        });
+    });
+
+    // モーダルを閉じる関数
+    function closeModal() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = ''; // スクロールを有効化
+    }
+
+    // 閉じるボタンのクリックイベント
+    closeModalBtn.addEventListener('click', closeModal);
+    modalCloseBtn.addEventListener('click', closeModal);
+
+    // モーダル背景のクリックイベント
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // ESCキーでモーダルを閉じる
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
+    });
+});
+</script>
+</body>
+</html>

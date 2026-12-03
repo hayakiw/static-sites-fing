@@ -1,0 +1,74 @@
+
+<header class="bg-white shadow-sm fixed w-full top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center">
+<a href="index.shtml" class="text-2xl font-bold text-primary hover:text-primary/80 transition-colors duration-300">
+  <span><img src="images/logo.png" alt="メルシー" style="display: inline;height:28px;margin-top: -4px;" /></span>
+  <span class="text-orange-600">学</span><span class="text-green-500">童</span><span class="text-yellow-400">ク</span><span class="text-orange-600">ラ</span><span class="text-green-500">ブ</span><span class="text-yellow-400">メ</span><span class="text-orange-600">ル</span><span class="text-green-500">シ</span><span class="text-yellow-400">ー</span>
+</a>
+
+</div>
+<nav class="hidden md:flex space-x-8">
+    <a href="#about" class="group text-gray-700 hover:text-primary transition-colors flex flex-col items-center text-sm">
+        <i class="material-icons text-2xl -mb-[2px] text-[#C69468] group-hover:text-primary">home</i>
+        <span class="font-bold text-[#C69468] group-hover:text-primary">メルシーとは？</span>
+    </a>
+    <div class="dropdown flex flex-col items-center text-sm">
+        <a href="#" class="group dropdown-toggle text-gray-700 hover:text-primary transition-colors flex flex-col items-center">
+            <i class="material-icons text-2xl -mb-[2px] text-[#C69468] group-hover:text-primary">eco</i>
+            <span class="text-[#C69468] group-hover:text-primary">のびのび育つ</span>
+        </a>
+        <div class="dropdown-content">
+            <a href="events.shtml">年間行事</a>
+            <a href="daily-schedule.shtml">とある1日の流れ</a>
+        </div>
+    </div>
+    <a href="entry.shtml" class="group text-gray-700 hover:text-primary transition-colors flex flex-col items-center text-sm">
+        <i class="material-icons text-2xl -mb-[2px] text-[#C69468] group-hover:text-primary">how_to_reg</i>
+        <span class="text-[#C69468] group-hover:text-primary">入会案内</span>
+        
+    </a>
+    <a href="contact.shtml" class="group text-gray-700 hover:text-primary transition-colors flex flex-col items-center text-sm">
+        <i class="material-icons text-2xl -mb-[2px] text-[#C69468] group-hover:text-primary">mail</i>
+        <span class="text-[#C69468] group-hover:text-primary">お問い合わせ</span>
+    </a>
+</nav>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary">
+                        <svg class="icon icon-lg"><use href="#icon-menu"></use></svg><br>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-primary flex items-center">
+                    <i class="material-icons text-2xl mb-1">home</i>
+                    <span class="">メルシーとは？</span>
+                </a>
+                <div class="mobile-dropdown">
+                    <a href="#" class="block px-3 py-2 text-gray-700 hover:text-primary mobile-dropdown-toggle flex items-center">
+                        <i class="material-icons text-2xl mb-1">eco</i>
+                    <span class="">のびのび育つ</span>
+                        
+                    </a>
+                    <div class="mobile-dropdown-content">
+                        <a href="events.shtml">年間行事</a>
+                        <a href="daily-schedule.shtml">とある1日の流れ</a>
+                    </div>
+                </div>
+                <a href="entry.shtml" class="block px-3 py-2 text-gray-700 hover:text-primary flex items-center">
+                    <i class="material-icons text-2xl mb-1">how_to_reg</i>
+                    <span class="">入会案内</span>
+                </a>
+                <a href="contact.shtml" class="block px-3 py-2 text-gray-700 hover:text-primary flex items-center">
+                    <i class="material-icons text-2xl mb-1">mail</i>
+                    <span class="">お問い合わせ</span>
+                </a>
+            </div>
+        </div>
+</header>

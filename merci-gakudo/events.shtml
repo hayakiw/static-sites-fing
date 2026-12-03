@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1日の流れ・年間イベント - 学童クラブメルシー</title>
+
+    <!--#include virtual="meta.shtml" -->
+    <!--#include virtual="svg-icons.shtml" -->
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <!--#include virtual="header.shtml" -->
+
+    <!-- Breadcrumb -->
+    <div class="pt-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex items-center space-x-2 text-sm text-gray-600">
+                <a href="https://merci-gakudo.jp/" class="hover:text-primary transition-colors flex items-center">
+                    <svg class="icon icon-sm mr-1"><use href="#icon-home"></use></svg>
+                    トップページ
+                </a>
+                <span class="text-gray-400">></span>
+                <span class="text-primary font-medium">1日の流れ・年間イベント</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">1日の流れ・年間イベント</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                学童クラブメルシーでの1日の過ごし方と、年間を通じて開催する様々なイベントをご紹介します。
+                子どもたちの成長を支える楽しい活動をご用意しています。
+            </p>
+        </div>
+
+        <!-- Daily Schedule Section -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">1日の流れ</h2>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <img src="images/img06.jpg" alt="1日の活動の様子" class="rounded-lg shadow-md w-full h-80 object-cover">
+                        </div>
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">メルシーでの1日</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                学童クラブメルシーでは、子どもたちが安心して楽しく過ごせるよう、バランスの取れた活動を行っています。
+                                少人数制で一人ひとりに目が届く環境で、学習習慣の定着と豊かな体験をサポートします。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Simplified Daily Activities -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl text-center">
+                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">宿題・学習サポート</h3>
+                            <p class="text-gray-600">集中して宿題に取り組む時間。スタッフが一人ひとりのペースに合わせてサポートし、学習習慣の定着を図ります。</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl text-center">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">おやつタイム</h3>
+                            <p class="text-gray-600">みんなでおやつを食べる楽しい時間。みんなでおやつ作りをすることもあります。</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl text-center">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H16c-.8 0-1.54.37-2.01.99L12 11l-1.99-2.01A2.5 2.5 0 0 0 8 8H5.46c-.8 0-1.54.37-2.01.99L1 14.37V22h2v-6h2.5l2.5 7.5h2L8 16h2l2 7.5h2l-2.5-7.5H14v6h2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3">自由遊び・活動</h3>
+                            <p class="text-gray-600">工作、読書、外遊び、室内ゲームなど、子どもたちの興味に合わせた多様な活動を提供します。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <!-- Long-term Holiday Activities -->
+         <section class="mb-12 scroll-animate">
+             <div class="bg-white rounded-lg shadow-sm p-8">
+                 <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">長期休業中の活動例</h2>
+                
+                <div class="max-w-5xl mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl overflow-hidden shadow-sm scroll-animate scroll-animate-delay-1 activity-card">
+                            <img src="images/holiday_01.JPG" alt="JR、だんだんバスに乗って児童文化センターへ" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-5">
+                                <h3 class="text-base font-semibold text-gray-800 flex items-center">
+                                    <svg class="w-5 h-5 text-purple-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    JR、だんだんバスに乗って児童文化センターへ
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl overflow-hidden shadow-sm scroll-animate scroll-animate-delay-2 activity-card">
+                            <img src="images/holiday_02.JPG" alt="ミルクの里パフェ作り" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-5">
+                                <h3 class="text-base font-semibold text-gray-800 flex items-center">
+                                    <svg class="w-5 h-5 text-pink-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
+                                    </svg>
+                                    ミルクの里パフェ作り
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl overflow-hidden shadow-sm scroll-animate scroll-animate-delay-3 activity-card">
+                            <img src="images/holiday_03.JPG" alt="サントリー天然水奥大山の見学" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-5">
+                                <h3 class="text-base font-semibold text-gray-800 flex items-center">
+                                    <svg class="w-5 h-5 text-blue-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 28">
+                                        <path d="M23.576 15.166c-1.413-3.941-4.407-7.48-7.576-10.166-3.169 2.686-6.163 6.224-7.576 10.166-0.874 2.437-0.96 5.082 0.27 7.421 1.415 2.689 4.268 4.414 7.306 4.414s5.891-1.725 7.306-4.414c1.23-2.338 1.144-4.984 0.27-7.421zM20.872 21.306c-0.941 1.789-2.853 2.944-4.872 2.944-1.184 0-2.332-0.398-3.268-1.088 0.284 0.037 0.572 0.057 0.862 0.057 2.523 0 4.913-1.444 6.089-3.679 0.964-1.832 0.88-3.735 0.513-5.249 0.313 0.605 0.578 1.207 0.792 1.803 0.486 1.355 0.86 3.359-0.115 5.212z"/>
+                                    </svg>
+                                    サントリー天然水奥大山の見学
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl overflow-hidden shadow-sm scroll-animate scroll-animate-delay-4 activity-card">
+                            <img src="images/holiday_04.JPG" alt="カフェトムテ" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-5">
+                                <h3 class="text-base font-semibold text-gray-800 flex items-center">
+                                    <svg class="w-5 h-5 text-orange-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M2 21v-2h18v2H2zm1-4l3-9h10l3 9H3zm3.5-6l-1 3h11l-1-3h-9zM4 7V5h2V3h2v2h2v2H4z"/>
+                                    </svg>
+                                    カフェトムテ
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl overflow-hidden shadow-sm scroll-animate scroll-animate-delay-5 activity-card">
+                            <img src="images/holiday_05.JPG" alt="水鳥公園" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-5">
+                                <h3 class="text-base font-semibold text-gray-800 flex items-center">
+                                    <svg class="w-5 h-5 text-green-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                    </svg>
+                                    水鳥公園
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-teal-50 to-teal-100 rounded-xl overflow-hidden shadow-sm scroll-animate scroll-animate-delay-6 activity-card">
+                            <img src="images/holiday_06.JPG" alt="とっとり自然環境館" class="w-full h-48 object-cover" loading="lazy">
+                            <div class="p-5">
+                                <h3 class="text-base font-semibold text-gray-800 flex items-center">
+                                    <svg class="w-5 h-5 text-teal-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.36-7.93-2.77 2.34-4.71 5.61-5.39 9.32 2.6 1.23 5.8.78 7.95-1.37C19.43 14.47 20 4 20 4S9.53 4.57 6.05 8.05z"/>
+                                    </svg>
+                                    とっとり自然環境館
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl overflow-hidden shadow-sm scroll-animate scroll-animate-delay-7 activity-card">
+                            <img src="images/holiday_07.JPG" alt="さんそ学習館ケイオス" class="w-full h-48 object-cover object-top" loading="lazy">
+                            <div class="p-5">
+                                <h3 class="text-base font-semibold text-gray-800 flex items-center">
+                                    <svg class="w-5 h-5 text-red-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18M12,3L1,9L12,15L21,10.09V17H23V9L12,3Z"/>
+                                    </svg>
+                                    さんそ学習館ケイオス
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl overflow-hidden shadow-sm scroll-animate scroll-animate-delay-8 activity-card">
+                            <img src="images/holiday_08.JPG" alt="おもちゃ屋sun" class="w-full h-48 object-cover object-top" loading="lazy">
+                            <div class="p-5">
+                                <h3 class="text-base font-semibold text-gray-800 flex items-center">
+                                    <svg class="w-5 h-5 text-yellow-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                    </svg>
+                                    おもちゃ屋sun
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Annual Events List（非表示） -->
+        <section class="mb-12 hidden">
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">年間イベント</h2>
+                
+                <div class="max-w-7xl mx-auto">
+                    <!-- Events Timeline -->
+                    <div class="relative">
+                        <div class="grid grid-cols-2 gap-6 md:flex md:flex-wrap md:justify-center">
+                            <!-- Event 1: 歓迎会 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-blue-200 to-blue-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-1">
+                                <span class="text-blue-800 font-bold text-lg md:text-2xl px-4 text-center leading-tight">歓迎会</span>
+                            </div>
+                        
+                            <!-- Event 2: お誕生日会 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-pink-200 to-pink-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-2">
+                                <span class="text-pink-800 font-bold text-base md:text-xl px-4 text-center leading-tight">お誕生日会<br>（年間）</span>
+                            </div>
+                        
+                            <!-- Event 3: お花見 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-green-200 to-green-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-3">
+                                <span class="text-green-800 font-bold text-lg md:text-2xl px-4 text-center leading-tight">お花見</span>
+                            </div>
+                        
+                            <!-- Event 4: 七夕 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-indigo-200 to-indigo-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-4">
+                                <span class="text-indigo-800 font-bold text-lg md:text-2xl px-4 text-center leading-tight">七夕</span>
+                            </div>
+                        
+                            <!-- Event 5: 夏休み工作 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-yellow-200 to-yellow-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-5">
+                                <span class="text-yellow-800 font-bold text-base md:text-xl px-4 text-center leading-tight">夏休み<br>工作</span>
+                            </div>
+                        
+                            <!-- Event 6: 夏休み特別プログラム -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-orange-200 to-orange-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-1">
+                                <span class="text-orange-800 font-bold text-sm md:text-lg px-4 text-center leading-tight">夏休み<br>特別<br>プログラム</span>
+                            </div>
+                        
+                            <!-- Event 7: 芋掘りなどの課外体験 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-teal-200 to-teal-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-2">
+                                <span class="text-teal-800 font-bold text-sm md:text-lg px-4 text-center leading-tight">芋掘りなど<br>の課外<br>体験</span>
+                            </div>
+                        
+                            <!-- Event 8: クリスマス会 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-cyan-200 to-cyan-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-3">
+                                <span class="text-cyan-800 font-bold text-lg md:text-2xl px-4 text-center leading-tight">クリスマス会</span>
+                            </div>
+                        
+                            <!-- Event 9: 書き初め -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-emerald-200 to-emerald-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-4">
+                                <span class="text-emerald-800 font-bold text-lg md:text-2xl px-4 text-center leading-tight">書き初め</span>
+                            </div>
+                        
+                            <!-- Event 10: お茶会 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-amber-200 to-amber-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-5">
+                                <span class="text-amber-800 font-bold text-lg md:text-2xl px-4 text-center leading-tight">お茶会</span>
+                            </div>
+                        
+                            <!-- Event 11: 節分 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-rose-200 to-rose-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-1">
+                                <span class="text-rose-800 font-bold text-lg md:text-2xl px-4 text-center leading-tight">節分</span>
+                            </div>
+                        
+                            <!-- Event 12: 送別会 -->
+                            <div class="w-32 h-32 md:w-48 md:h-48 bg-gradient-to-br from-violet-200 to-violet-300 rounded-full flex items-center justify-center shadow-lg scroll-scale scroll-animate-delay-2">
+                                <span class="text-violet-800 font-bold text-lg md:text-2xl px-4 text-center leading-tight">送別会</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-lg text-center relative z-10">
+                            <p class="text-sm text-gray-700 italic">
+                                ※内容は変更になる場合があります。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact Section -->
+        <!-- section class="bg-primary rounded-lg p-8 text-white text-center">
+            <h2 class="text-2xl font-bold mb-4">行事についてのお問い合わせ</h2>
+            <p class="text-lg mb-6">年間行事についてご質問がございましたら、お気軽にお問い合わせください。</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:070-2350-7332" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2"><use href="#icon-phone"></use></svg>
+                    お電話
+                </a>
+                <a href="mailto:goudouin62@outlook.jp" class="bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2"><use href="#icon-mail"></use></svg>
+                    メール
+                </a>
+                <a href="https://line.me/ti/p/@merci-gakudo" class="bg-green-500 text-white font-semibold px-6 py-3 rounded-lg hover:bg-green-600 transition-colors flex items-center justify-center">
+                    <svg class="icon icon-md mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    LINE
+                </a>
+            </div>
+        </section -->
+    </main>
+
+    <!-- Footer -->
+    <!--#include virtual="footer.shtml" -->
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // モバイルプルダウンメニューのトグル
+        const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+        mobileDropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = this.closest('.mobile-dropdown');
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+         });
+ 		 
+		// 長期休業中の活動例の特別なアニメーション
+		document.addEventListener('DOMContentLoaded', function() {
+			const activityCards = document.querySelectorAll('.activity-card');
+			
+			activityCards.forEach(function(card, index) {
+				// カードがクリックされた時のエフェクト
+				card.addEventListener('click', function() {
+					// パルスエフェクト
+					card.style.animation = 'pulse 0.6s ease-in-out';
+					setTimeout(function() {
+						card.style.animation = '';
+					}, 600);
+					
+					// 色の変化エフェクト
+					const icon = card.querySelector('svg');
+					const originalColor = icon.getAttribute('fill');
+					icon.style.transform = 'scale(1.3) rotate(360deg)';
+					icon.style.transition = 'transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+					
+					setTimeout(function() {
+						icon.style.transform = '';
+						icon.style.transition = 'transform 0.3s ease-in-out';
+					}, 800);
+				});
+				
+				
+				// 順次表示アニメーション（スクロール時）
+				const observer = new IntersectionObserver(function(entries) {
+					entries.forEach(function(entry) {
+						if (entry.isIntersecting) {
+							// 遅延を追加して順次表示
+							setTimeout(function() {
+								entry.target.style.opacity = '1';
+								entry.target.style.transform = 'translateY(0)';
+								entry.target.classList.add('animate-in');
+							}, index * 150);
+							
+							observer.unobserve(entry.target);
+						}
+					});
+				}, { threshold: 0.2 });
+				
+				observer.observe(card);
+			});
+			
+			// 全体セクションに定期的な目立ち効果
+			const sectionTitle = document.querySelector('h2');
+			if (sectionTitle) {
+				setInterval(function() {
+					sectionTitle.style.transform = 'scale(1.02)';
+					setTimeout(function() {
+						sectionTitle.style.transform = '';
+					}, 1000);
+				}, 12000);
+			}
+		});
+ 		
+		// スクロールアニメーション（IntersectionObserver）
+		(function() {
+			if (!('IntersectionObserver' in window)) {
+				// フォールバック：すぐに表示
+				document.querySelectorAll('.scroll-animate, .scroll-slide-left, .scroll-slide-right, .scroll-scale, .scroll-rotate').forEach(function(el){
+					el.classList.add('animate-in');
+				});
+				return;
+			}
+			const observer = new IntersectionObserver(function(entries){
+				entries.forEach(function(entry){
+					if (entry.isIntersecting) {
+						entry.target.classList.add('animate-in');
+						observer.unobserve(entry.target);
+					}
+				});
+			}, { root: null, threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+			document.querySelectorAll('.scroll-animate, .scroll-slide-left, .scroll-slide-right, .scroll-scale, .scroll-rotate').forEach(function(el){
+				observer.observe(el);
+			});
+		})();
+    </script>
+</body>
+</html>

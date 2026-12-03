@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おうちスタジオnico | こどもフォトスタジオ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-text">
+          <span class="logo-ja">おうちスタジオ</span>
+          <span class="logo-en">nico</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#home">ホーム</a></li>
+          <li><a href="#gallery">ギャラリー</a></li>
+          <li><a href="#studio">スタジオ紹介</a></li>
+          <li><a href="#plans">撮影プラン</a></li>
+        </ul>
+        <a href="https://line.me/R/ti/p/@838eurhl?ts=11261113&oat_content=url" target="_blank" rel="noopener" class="nav-cta">ご予約</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== MOBILE NAV ========== -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#home">ホーム</a></li>
+      <li><a href="#gallery">ギャラリー</a></li>
+      <li><a href="#studio">スタジオ紹介</a></li>
+      <li><a href="#plans">撮影プラン</a></li>
+      <li><a href="https://line.me/R/ti/p/@838eurhl?ts=11261113&oat_content=url" target="_blank" rel="noopener" class="mobile-cta">ご予約</a></li>
+    </ul>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="images/top_bg1.jpeg" alt="笑顔の赤ちゃん" class="hero-bg-img">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-bubbles">
+      <div class="bubble b1"></div>
+      <div class="bubble b2"></div>
+      <div class="bubble b3"></div>
+      <div class="bubble b4"></div>
+      <div class="bubble b5"></div>
+      <div class="bubble b6"></div>
+      <div class="bubble b7"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>
+          未来のわが子へ、<br>
+          愛されていた記憶を残す<br>
+          フォトスタジオ。
+        </h1>
+        <p class="hero-sub">
+          おうちスタジオnico<br>
+          1日を彩る、笑顔の瞬間。
+        </p>
+        <a href="#gallery" class="btn btn-primary">ギャラリーを見る</a>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========== NEWS ========== -->
+  <section class="news-bar">
+    <div class="container">
+      <div class="news-bar-inner">
+        <span class="news-bar-label"><i class="fas fa-bullhorn"></i> お知らせ</span>
+        <ul class="news-list">
+          <li>
+            <span class="news-date-sm">2026.03.15</span>
+            <span class="news-tag-sm tag-event">撮影会</span>
+            <button class="news-link" data-modal="modal-shooting">春のおひるねアート撮影会のご案内</button>
+          </li>
+          <li>
+            <span class="news-date-sm">2026.04.07</span>
+            <span class="news-tag-sm tag-campaign">キャンペーン</span>
+            <button class="news-link" data-modal="modal-campaign">スペシャルキャンペーン 全プラン30%OFF！</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MODALS ========== -->
+  <!-- 撮影会モーダル -->
+  <div class="modal-overlay" id="modal-shooting">
+    <div class="modal">
+      <button class="modal-close" aria-label="閉じる"><i class="fas fa-times"></i></button>
+      <div class="modal-badge">3月の撮影会</div>
+      <div class="modal-icon"><i class="fas fa-calendar-days"></i></div>
+      <h3>春のおひるねアート撮影会</h3>
+      <p class="modal-date"><i class="far fa-clock"></i> 2026.3.28（土）10:00〜15:00</p>
+      <p class="modal-desc">桜をテーマにした可愛いおひるねアートで、春の思い出を残しましょう！<br>ねんね〜おすわりのお子様が対象です。</p>
+      <div class="modal-tags">
+        <span class="tag">予約受付中</span>
+        <span class="tag tag-age">0〜1歳</span>
+      </div>
+      <a href="https://line.me/R/ti/p/@838eurhl?ts=11261113&oat_content=url" target="_blank" rel="noopener" class="btn btn-primary">予約はこちら</a>
+    </div>
+  </div>
+
+  <!-- キャンペーンモーダル -->
+  <div class="modal-overlay" id="modal-campaign">
+    <div class="modal modal-campaign-content">
+      <button class="modal-close" aria-label="閉じる"><i class="fas fa-times"></i></button>
+      <div class="modal-badge badge-campaign">スペシャルキャンペーン</div>
+      <div class="modal-icon"><i class="fas fa-gift"></i></div>
+      <h3>全プラン <span class="campaign-percent">30<small>%</small>OFF</span></h3>
+      <p class="modal-date"><i class="far fa-clock"></i> 定員になり次第終了となります</p>
+      <p class="modal-desc">誕生日やハーフバースデー・入学卒園など<br>記念撮影がなんでもOK！<br><small class="campaign-exclude">※七五三は対象外です</small></p>
+
+      <ul class="campaign-plans">
+        <li>
+          <div class="plan-head">
+            <span class="plan-emoji">🌷</span>
+            <span class="plan-name">ライトプラン</span>
+            <span class="plan-cut">20cut</span>
+          </div>
+          <div class="plan-prices">
+            <span class="price-old">¥16,000</span>
+            <span class="price-arrow">→</span>
+            <span class="price-new">¥11,000</span>
+          </div>
+        </li>
+        <li>
+          <div class="plan-head">
+            <span class="plan-emoji">🌷</span>
+            <span class="plan-name">スタンダードプラン</span>
+            <span class="plan-cut">全カット50カット以上</span>
+          </div>
+          <div class="plan-prices">
+            <span class="price-old">¥22,000</span>
+            <span class="price-arrow">→</span>
+            <span class="price-new">¥15,000</span>
+          </div>
+        </li>
+        <li>
+          <div class="plan-head">
+            <span class="plan-emoji">📸</span>
+            <span class="plan-name">フルオーダープラン</span>
+            <span class="plan-cut">全カット50カット以上</span>
+          </div>
+          <div class="plan-prices">
+            <span class="price-old">¥35,000</span>
+            <span class="price-arrow">→</span>
+            <span class="price-new">¥24,000</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="reservation-box">
+        <p class="reservation-title"><i class="far fa-calendar-check"></i> ご予約について</p>
+        <p class="reservation-desc">4月7日（火）以降でご希望の日程・お時間を、<br>第3希望までご記入のうえ、DMまたは公式LINEにてご連絡ください。</p>
+        <p class="reservation-time"><strong>ご予約可能時間</strong><br>10:00〜／11:00〜／12:00〜／13:00〜／14:00〜</p>
+        <div class="reservation-example">
+          <p class="example-label">記入例）</p>
+          <ul>
+            <li>第1希望：4/8　10:00〜</li>
+            <li>第2希望：4/12　13:00〜</li>
+            <li>第3希望：4/13　10:00〜</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="campaign-note">※他キャンペーンとの併用不可</p>
+
+      <div class="modal-tags">
+        <span class="tag tag-limited">定員制</span>
+        <span class="tag tag-gift">30%OFF</span>
+      </div>
+      <a href="https://line.me/R/ti/p/@838eurhl?ts=11261113&oat_content=url" target="_blank" rel="noopener" class="btn btn-primary">予約はこちら</a>
+    </div>
+  </div>
+
+  <!-- ========== CHEVRON DIVIDER 1 ========== -->
+  <div class="chevron-divider">
+    <div class="chevron-row"></div>
+  </div>
+
+  <!-- ========== GALLERY（Interest：興味） ========== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-label-en">Gallery</span>
+        <h2>みんなの笑顔ギャラリー</h2>
+        <div class="title-deco">
+          <span class="deco-line"></span>
+          <span class="deco-icon"><i class="fas fa-heart"></i></span>
+          <span class="deco-line"></span>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <!-- 1. ニューボーン -->
+        <div class="gallery-item">
+          <div class="gallery-frame">
+            <img src="images/gallery_newborn.jpeg" alt="ニューボーンフォト">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="gallery-caption">ニューボーン</span>
+        </div>
+        <!-- 2. 100日 -->
+        <div class="gallery-item">
+          <div class="gallery-frame">
+            <img src="images/gallery_100days.jpeg" alt="100日記念フォト">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="gallery-caption">100日祝い</span>
+        </div>
+        <!-- 3. ハーフバースデー -->
+        <div class="gallery-item">
+          <div class="gallery-frame">
+            <img src="images/gallery_half_b.jpeg" alt="ハーフバースデーフォト">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="gallery-caption">ハーフバースデー</span>
+        </div>
+        <!-- 4. 1歳バースデー -->
+        <div class="gallery-item">
+          <div class="gallery-frame">
+            <img src="images/gallery_1_b.jpeg" alt="1歳バースデーフォト">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="gallery-caption">1歳バースデー</span>
+        </div>
+        <!-- 5. 七五三 -->
+        <div class="gallery-item">
+          <div class="gallery-frame">
+            <img src="images/gallery_753.jpeg" alt="七五三フォト">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="gallery-caption">七五三</span>
+        </div>
+        <!-- 6. 入園・入学 -->
+        <div class="gallery-item">
+          <div class="gallery-frame">
+            <img src="images/gallery_nyugaku.jpeg" alt="入園・入学フォト">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="gallery-caption">入園・入学</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHEVRON DIVIDER 2 ========== -->
+  <div class="chevron-divider flip">
+    <div class="chevron-row"></div>
+  </div>
+
+  <!-- ========== PROFILE（自己紹介） ========== -->
+  <section class="profile" id="profile">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-label-en">Profile</span>
+        <h2>はじめまして</h2>
+        <div class="title-deco">
+          <span class="deco-line"></span>
+          <span class="deco-icon"><i class="fas fa-seedling"></i></span>
+          <span class="deco-line"></span>
+        </div>
+      </div>
+
+      <div class="profile-block">
+        <div class="profile-img">
+          <div class="profile-photo-frame">
+            <img src="images/photo.jpg" alt="おうちスタジオnico あかり">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="profile-photo-caption">akari</span>
+        </div>
+        <div class="profile-text">
+          <div class="profile-label"><i class="fas fa-camera"></i> Photographer</div>
+          <h3>米子市のおうちスタジオ「nico」の<br>あかりです。</h3>
+          <p>出産前は保育士として約8年、英会話スクールでも約4年勤務していました。</p>
+          <p>カラフルでポップな空間や、わくわくする世界観が大好きで、<br>
+            日本の季節行事に加え、ハロウィン・クリスマスなど海外イベントをテーマにした撮影会も開催しています。</p>
+          <p>nicoでは<strong>【毎月1組様限定】</strong>で、<strong>オーダーフォトブースの制作</strong>も承っております。<br>
+            お客様と一緒にイメージを形にし、すべて手作りで仕上げています。</p>
+          <p>大切な一日が、より特別な思い出になるよう心を込めてお手伝いします。</p>
+          <p class="profile-signoff">どうぞよろしくお願いいたします。</p>
+          <div class="profile-location">
+            <div class="profile-location-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="profile-location-text">
+              <p class="profile-location-address">米子市彦名にて撮影を行っております。</p>
+              <p class="profile-location-note"><i class="fas fa-lock"></i> 当スタジオは自宅の一部を使用しているため、セキュリティの都合上、詳細な住所はご予約確定後にご案内いたします。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHEVRON DIVIDER 3 ========== -->
+  <div class="chevron-divider">
+    <div class="chevron-row"></div>
+  </div>
+
+  <!-- ========== REASONS（Search：検索・信頼） ========== -->
+  <section class="reasons" id="studio">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-label-en">Reason</span>
+        <h2>nicoが選ばれる理由</h2>
+        <div class="title-deco">
+          <span class="deco-line"></span>
+          <span class="deco-icon"><i class="fas fa-star"></i></span>
+          <span class="deco-line"></span>
+        </div>
+      </div>
+      <!-- Reason 01 -->
+      <div class="plan-block">
+        <div class="plan-block-text">
+          <div class="plan-label"><i class="fas fa-home"></i> Reason 01</div>
+          <h3>アットホームなスタジオ</h3>
+          <p class="plan-desc">まるでおうちのようなリラックス空間で、<br>お子様の自然な笑顔を引き出します。</p>
+        </div>
+        <div class="plan-block-img">
+          <div class="plan-photo-frame">
+            <img src="https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=500&h=400&fit=crop&crop=faces" alt="アットホームなスタジオ">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="plan-photo-caption">home-like space</span>
+        </div>
+      </div>
+
+      <!-- Reason 02 -->
+      <div class="plan-block reverse">
+        <div class="plan-block-text">
+          <div class="plan-label label-premium"><i class="fas fa-shirt"></i> Reason 02</div>
+          <h3>豊富な衣装・小物</h3>
+          <p class="plan-desc">かわいい衣装や小物を多数ご用意。<br>お子様にぴったりのスタイルが見つかります。</p>
+        </div>
+        <div class="plan-block-img">
+          <div class="plan-photo-frame">
+            <img src="https://images.unsplash.com/photo-1544126592-807ade215a0b?w=500&h=400&fit=crop&crop=faces" alt="豊富な衣装・小物">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="plan-photo-caption">cute costumes</span>
+        </div>
+      </div>
+
+      <!-- Reason 03 -->
+      <div class="plan-block">
+        <div class="plan-block-text">
+          <div class="plan-label label-event"><i class="fas fa-camera-retro"></i> Reason 03</div>
+          <h3>プロの撮影・編集</h3>
+          <p class="plan-desc">経験豊富なカメラマンが、<br>最高の一瞬を美しく切り取ります。</p>
+        </div>
+        <div class="plan-block-img">
+          <div class="plan-photo-frame">
+            <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=500&h=400&fit=crop&crop=faces" alt="プロの撮影・編集">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="plan-photo-caption">professional shot</span>
+        </div>
+      </div>
+
+      <!-- Reason 04 -->
+      <div class="plan-block reverse">
+        <div class="plan-block-text">
+          <div class="plan-label"><i class="fas fa-hand-holding-heart"></i> Reason 04</div>
+          <h3>温かいスタッフ</h3>
+          <p class="plan-desc">お子様もパパもママも安心。<br>笑顔があふれるアットホームな対応です。</p>
+        </div>
+        <div class="plan-block-img">
+          <div class="plan-photo-frame">
+            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500&h=400&fit=crop&crop=faces" alt="温かいスタッフ">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="plan-photo-caption">warm staff</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHEVRON DIVIDER 4 ========== -->
+  <div class="chevron-divider flip">
+    <div class="chevron-row"></div>
+  </div>
+
+  <!-- ========== PLANS（Action：行動） ========== -->
+  <section class="plans" id="plans">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-label-en">Plan</span>
+        <h2>撮影プランのご案内</h2>
+        <div class="section-sub-tags">
+          <span class="sub-tag"><i class="fas fa-baby"></i> 100日</span>
+          <span class="sub-tag"><i class="fas fa-cake-candles"></i> ハーフバースデイ</span>
+          <span class="sub-tag"><i class="fas fa-gift"></i> バースデー</span>
+          <span class="sub-tag-etc">など</span>
+        </div>
+        <div class="title-deco">
+          <span class="deco-line"></span>
+          <span class="deco-icon"><i class="fas fa-camera"></i></span>
+          <span class="deco-line"></span>
+        </div>
+      </div>
+
+      <!-- 3カラム プランカード -->
+      <div class="plan-cards">
+        <!-- ライトプラン -->
+        <div class="plan-card">
+          <div class="plan-card-header">
+            <span class="plan-card-icon"><i class="fas fa-camera"></i></span>
+            <h3 class="plan-card-name">ライトプラン</h3>
+          </div>
+          <div class="plan-card-price">
+            <span class="plan-card-amount">¥16,000</span>
+            <span class="plan-card-tax">（税込）</span>
+          </div>
+          <div class="plan-card-cuts">20カット</div>
+          <ul class="plan-card-features">
+            <li><i class="fas fa-check"></i> 毎回変わるセット背景</li>
+            <li><i class="fas fa-check"></i> 衣装貸し出しあり</li>
+            <li><i class="fas fa-check"></i> データお渡し</li>
+          </ul>
+          <p class="plan-card-note">お手軽に撮影を楽しみたい方に</p>
+        </div>
+
+        <!-- スタンダードプラン -->
+        <div class="plan-card plan-card-popular">
+          <div class="plan-card-badge">おすすめ</div>
+          <div class="plan-card-header">
+            <span class="plan-card-icon"><i class="fas fa-camera-retro"></i></span>
+            <h3 class="plan-card-name">スタンダードプラン</h3>
+          </div>
+          <div class="plan-card-price">
+            <span class="plan-card-amount">¥22,000</span>
+            <span class="plan-card-tax">（税込）</span>
+          </div>
+          <div class="plan-card-cuts">全50カット以上</div>
+          <ul class="plan-card-features">
+            <li><i class="fas fa-check"></i> 毎回変わるセット背景</li>
+            <li><i class="fas fa-check"></i> 衣装貸し出しあり</li>
+            <li><i class="fas fa-check"></i> お花いっぱいブース</li>
+            <li><i class="fas fa-check"></i> シンプル白背景</li>
+            <li><i class="fas fa-check"></i> たっぷりデータお渡し</li>
+          </ul>
+          <p class="plan-card-note">一番人気のプランです</p>
+        </div>
+
+        <!-- フルオーダープラン -->
+        <div class="plan-card plan-card-premium">
+          <div class="plan-card-badge badge-premium"><i class="fas fa-gem"></i> 月1組限定</div>
+          <div class="plan-card-header">
+            <span class="plan-card-icon"><i class="fas fa-crown"></i></span>
+            <h3 class="plan-card-name">フルオーダープラン</h3>
+          </div>
+          <div class="plan-card-price">
+            <span class="plan-card-amount">¥35,000</span>
+            <span class="plan-card-tax">（税込）</span>
+          </div>
+          <div class="plan-card-cuts">全50カット以上</div>
+          <ul class="plan-card-features">
+            <li><i class="fas fa-check"></i> 完全オリジナルブース制作</li>
+            <li><i class="fas fa-check"></i> お客様と打ち合わせ</li>
+            <li><i class="fas fa-check"></i> お花いっぱいブース</li>
+            <li><i class="fas fa-check"></i> 白背景での撮影も込み</li>
+            <li><i class="fas fa-check"></i> すべて手作りで制作</li>
+          </ul>
+          <p class="plan-card-note">世界にひとつだけの特別な撮影体験</p>
+        </div>
+      </div>
+
+      <!-- 七五三プラン（準備中）バナー -->
+      <div class="plan-coming-soon-banner">
+        <div class="plan-banner-thumb">
+          <img src="images/plan_753.jpeg" alt="七五三プラン準備中">
+        </div>
+        <div class="plan-banner-body">
+          <div class="plan-banner-label"><i class="fas fa-torii-gate"></i> 七五三プラン</div>
+          <div class="coming-soon-badge"><i class="fas fa-hourglass-half"></i> Coming Soon</div>
+          <p class="plan-banner-text">nicoならではの可愛い世界観で残せる七五三プランを準備中です。<br>詳細が決まりましたらお知らせいたします。</p>
+        </div>
+      </div>
+
+      <!-- 撮影会 -->
+      <div class="plan-block">
+        <div class="plan-block-text">
+          <div class="plan-label label-event"><i class="fas fa-heart"></i> 撮影会</div>
+          <div class="plan-price-inline"><span class="plan-price-amount">¥3,000〜</span></div>
+          <p class="plan-desc">季節やイベントにあわせた撮影会を定期開催しています。<br>最新情報はInstagramでお知らせしますので、ぜひチェックしてください！</p>
+          <p class="plan-desc">撮影会では写真をフレームに入れてお渡ししたり、<br>お子様の手型と写真を組み合わせた作品づくりを行うこともあります。</p>
+          <a href="https://www.instagram.com/studio_nico_25?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" class="btn btn-primary btn-ig"><i class="fab fa-instagram"></i> Instagramをチェック</a>
+        </div>
+        <div class="plan-block-img">
+          <div class="plan-photo-frame">
+            <img src="images/satsueikai.jpeg" alt="撮影会">
+            <div class="tape tape-left"></div>
+            <div class="tape tape-right"></div>
+          </div>
+          <span class="plan-photo-caption">撮影会の様子</span>
+        </div>
+      </div>
+
+      <!-- 撮影会イメージギャラリー -->
+      <div class="event-gallery">
+        <h3 class="event-gallery-title"><i class="fas fa-camera-retro"></i> 季節のイベント撮影会イメージ</h3>
+        <div class="event-gallery-grid">
+          <div class="event-gallery-item">
+            <div class="plan-photo-frame">
+              <img src="https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?w=400&h=300&fit=crop" alt="春の撮影会">
+              <div class="tape tape-left"></div>
+              <div class="tape tape-right"></div>
+            </div>
+            <span class="event-gallery-caption"><i class="fas fa-seedling"></i> 春 — お花見・イースター</span>
+          </div>
+          <div class="event-gallery-item">
+            <div class="plan-photo-frame">
+              <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=400&h=300&fit=crop" alt="夏の撮影会">
+              <div class="tape tape-left"></div>
+              <div class="tape tape-right"></div>
+            </div>
+            <span class="event-gallery-caption"><i class="fas fa-sun"></i> 夏 — 七夕・マリン</span>
+          </div>
+          <div class="event-gallery-item">
+            <div class="plan-photo-frame">
+              <img src="images/halloween.jpeg" alt="秋の撮影会">
+              <div class="tape tape-left"></div>
+              <div class="tape tape-right"></div>
+            </div>
+            <span class="event-gallery-caption"><i class="fas fa-leaf"></i> 秋 — ハロウィン・紅葉</span>
+          </div>
+          <div class="event-gallery-item">
+            <div class="plan-photo-frame">
+              <img src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=400&h=300&fit=crop" alt="冬の撮影会">
+              <div class="tape tape-left"></div>
+              <div class="tape tape-right"></div>
+            </div>
+            <span class="event-gallery-caption"><i class="fas fa-snowflake"></i> 冬 — クリスマス・お正月</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== CHEVRON DIVIDER 5 ========== -->
+  <div class="chevron-divider flip">
+    <div class="chevron-row"></div>
+  </div>
+
+  <!-- ========== Q&A ========== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-label-en">Q&A</span>
+        <h2>よくあるご質問</h2>
+        <div class="title-deco">
+          <span class="deco-line"></span>
+          <span class="deco-icon"><i class="fas fa-comment-dots"></i></span>
+          <span class="deco-line"></span>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-icon">Q</span>
+            <span>何歳から撮影できますか？</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <span class="faq-a-icon">A</span>
+            <p>生後2週間頃のニューボーンから撮影可能です。ねんね・おすわり・たっち、どの時期でもお子様に合わせた撮影をいたします。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-icon">Q</span>
+            <span>撮影時間はどのくらいですか？</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <span class="faq-a-icon">A</span>
+            <p>スタジオプランは約1時間、フルオーダープランは約1.5〜2時間が目安です。お子様のペースに合わせて進めますので、途中で休憩も取れます。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-icon">Q</span>
+            <span>きょうだいや家族も一緒に撮影できますか？</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <span class="faq-a-icon">A</span>
+            <p>もちろんです！ごきょうだいやご家族との撮影も大歓迎です。みんなで素敵な思い出を残しましょう。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-icon">Q</span>
+            <span>衣装は持ち込みできますか？</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <span class="faq-a-icon">A</span>
+            <p>はい、お持ち込みも大歓迎です。スタジオにも貸し出し衣装をご用意していますので、両方を合わせてお楽しみいただけます。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-icon">Q</span>
+            <span>データの受け渡し方法は？</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <span class="faq-a-icon">A</span>
+            <p>撮影後、約2週間ほどでオンラインにてデータをお渡しいたします。高画質データでお届けしますので、プリントにも最適です。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-icon">Q</span>
+            <span>予約の変更・キャンセルはできますか？</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <span class="faq-a-icon">A</span>
+            <p>お子様の体調不良などによる変更・キャンセルはお気軽にご連絡ください。日程の振り替えも柔軟に対応いたします。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="cta-section" id="reserve">
+    <div class="cta-zigzag-top"></div>
+    <div class="cta-deco-left"></div>
+    <div class="cta-deco-right"></div>
+    <div class="container">
+      <h2>大切な思い出、一緒に残しませんか？</h2>
+      <a href="https://line.me/R/ti/p/@838eurhl?ts=11261113&oat_content=url" target="_blank" rel="noopener" class="btn btn-cta">今すぐ予約</a>
+    </div>
+    <div class="cta-zigzag-bottom"></div>
+  </section>
+
+  <!-- ========== FLOATING EVENT BUTTON ========== -->
+  <button class="floating-event" data-modal="modal-campaign" aria-label="お得なイベント">
+    <span class="floating-event-icon"><i class="fas fa-gift"></i></span>
+    <span class="floating-event-text">お得な<br>イベント</span>
+    <span class="floating-event-pulse"></span>
+  </button>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <div class="logo-text">
+            <span class="logo-ja">おうちスタジオ</span>
+            <span class="logo-en">nico</span>
+          </div>
+        </div>
+        <div class="footer-sns">
+          <a href="https://www.instagram.com/studio_nico_25?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://line.me/R/ti/p/@838eurhl?ts=11261113&oat_content=url" target="_blank" rel="noopener" aria-label="LINE"><i class="fab fa-line"></i></a>
+        </div>
+      </div>
+
+
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 おうちスタジオnico All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger Menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileNav.classList.remove('open');
+      });
+    });
+
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.plan-card, .gallery-item, .reason-card, .section-title').forEach(el => {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+
+    // Header scroll effect
+    const header = document.querySelector('.header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Modal open/close
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modal = document.getElementById(btn.dataset.modal);
+        if (modal) {
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    document.querySelectorAll('.modal-close').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.modal-overlay').classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
