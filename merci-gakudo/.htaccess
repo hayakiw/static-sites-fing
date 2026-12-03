@@ -3,14 +3,6 @@ AddType text/html .shtml
 AddOutputFilter INCLUDES .shtml
 DirectoryIndex index.shtml index.html
 
-RewriteEngine On
-
-RewriteCond %{HTTP_HOST} ^www\.merci-gakudo\.jp$
-RewriteRule ^(.*)$ https://merci-gakudo.jp/$1 [R=301,L]
-
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-
 # shtml にリライト
 RewriteRule ^contact/?$ contact.shtml [L]
 RewriteRule ^daily-schedule/?$ daily-schedule.shtml [L]
